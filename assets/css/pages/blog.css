@@ -1,0 +1,70 @@
+/* =========================================================
+   PAGE BLOG
+   .article → carte horizontale : photo à gauche, texte à droite
+   ========================================================= */
+
+.articles {
+  display: grid;
+  gap: var(--espace-m);
+  max-width: 860px;
+}
+
+.article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--espace-s);
+  align-items: center;
+  overflow: hidden;
+  padding: var(--espace-xs);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+  transition: transform var(--transition);
+}
+
+.article:hover {
+  transform: translateY(-3px);
+}
+
+.article__image {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  border-radius: var(--arrondi-petit);
+  object-fit: cover;
+}
+
+.article__contenu {
+  display: grid;
+  gap: 0.3rem;
+  padding-right: var(--espace-s);
+}
+
+.article__titre {
+  font-size: var(--texte-normal);
+}
+
+.article__infos {
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+}
+
+@media (min-width: 640px) {
+  .article {
+    grid-template-columns: 220px 1fr auto;
+  }
+  .article__titre {
+    font-size: var(--titre-carte);
+  }
+  .article .bouton-rond {
+    margin-right: var(--espace-s);
+  }
+}
+
+/* Sur mobile, le rond jaune est caché pour gagner de la place */
+@media (max-width: 639px) {
+  .article .bouton-rond {
+    display: none;
+  }
+}

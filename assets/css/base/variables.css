@@ -1,0 +1,50 @@
+/* =========================================================
+   VARIABLES : la charte graphique de la maquette.
+   Pour changer une couleur sur tout le site, on la change ICI.
+   ========================================================= */
+
+:root {
+  /* ---- Couleurs (légende de la maquette) ---- */
+  --vert-fonce: #214417;
+  --vert: #4F7B52;
+  --jaune: #D6D85A;
+  --jaune-survol: #C5C744;   /* jaune un peu plus foncé au survol */
+  --orange: #EB6C2D;
+  --bleu: #CFE6F6;
+  --beige: #F7E7DB;
+
+  /* ---- Couleurs utilitaires ---- */
+  --blanc: #FFFFFF;
+  --fond: #FCFAF6;           /* fond général des pages */
+  --texte: #1E2A1F;          /* texte principal */
+  --texte-doux: #5B665C;     /* texte secondaire (dates, infos) */
+  --bordure: #E6E0D6;
+  --erreur: #B3261E;
+
+  /* ---- Polices ---- */
+  --police-titre: "Bowlby One", Impact, sans-serif;   /* titres H1 à H2 */
+  --police-texte: "Roboto", system-ui, sans-serif;     /* textes et interface */
+
+  /* ---- Tailles de texte ---- */
+  --texte-petit: 0.875rem;
+  --texte-normal: 1rem;
+  --texte-grand: 1.125rem;
+  --titre-carte: 1.125rem;
+  --titre-section: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --titre-bandeau: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+
+  /* ---- Espacements ---- */
+  --espace-xs: 0.5rem;
+  --espace-s: 1rem;
+  --espace-m: 1.5rem;
+  --espace-l: 2.5rem;
+  --espace-xl: 4rem;
+
+  /* ---- Arrondis, ombres, largeur ---- */
+  --arrondi: 16px;
+  --arrondi-petit: 10px;
+  --arrondi-rond: 999px;
+  --ombre: 0 8px 24px rgba(33, 68, 23, 0.10);
+  --largeur-max: 1200px;
+  --transition: 0.2s ease;
+}

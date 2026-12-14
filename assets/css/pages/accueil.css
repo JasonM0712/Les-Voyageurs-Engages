@@ -1,0 +1,133 @@
+/* =========================================================
+   PAGE ACCUEIL (index.html)
+   - .atouts       → bande beige des 4 atouts qui chevauche la photo
+   - .sens         → bloc « UN VOYAGE QUI A DU SENS »
+   - .types-voyage → les 4 tuiles colorées « NOS TYPES DE VOYAGES »
+   ========================================================= */
+
+/* ---- Atouts ---- */
+.atouts {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-m);
+  margin-top: -4.5rem;
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--beige);
+  box-shadow: var(--ombre);
+}
+
+.atout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-xs);
+  text-align: center;
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.atout img {
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 1024px) {
+  .atouts {
+    grid-template-columns: repeat(4, 1fr);
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+}
+
+/* ---- Un voyage qui a du sens ---- */
+.sens {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background-color: var(--vert);
+  color: var(--blanc);
+  margin-bottom: 20px;
+}
+
+.sens__image {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+}
+
+.sens__texte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  padding: var(--espace-l) var(--espace-m);
+}
+
+.sens__titre {
+  font-size: var(--titre-section);
+}
+
+@media (min-width: 900px) {
+  .sens {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sens__texte {
+    padding: var(--espace-xl) var(--espace-l);
+  }
+}
+
+/* ---- Types de voyages ---- */
+.types-voyage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-s);
+}
+
+.type-voyage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-xs);
+  min-height: 150px;
+  padding: var(--espace-m) var(--espace-s);
+  border-radius: var(--arrondi);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition);
+}
+
+.type-voyage:hover {
+  transform: translateY(-4px);
+}
+
+.type-voyage img {
+  width: 44px;
+  height: 44px;
+}
+
+/* Une couleur par tuile, comme la maquette */
+.type-voyage--jaune  { background-color: var(--jaune); }
+.type-voyage--beige  { background-color: var(--beige); }
+.type-voyage--bleu   { background-color: var(--bleu); }
+.type-voyage--orange {
+  background-color: var(--orange);
+  color: var(--blanc);
+}
+.type-voyage--orange img {
+  filter: brightness(0) invert(1);   /* icône blanche sur fond orange */
+}
+
+@media (min-width: 1024px) {
+  .types-voyage {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le blog du voyageur engagé | Les Voyageurs Engagés</title>
+  <meta name="description" content="Conseils, inspirations et récits de voyages pour préparer votre prochaine aventure.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+  <script src="../assets/js/filtres.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien" href="../pages/voyages.html">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien entete__lien--actif" href="../pages/blog.html" aria-current="page">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU ===================== -->
+    <section class="bandeau">
+      <img class="bandeau__image" src="../assets/img/photos/bandeau-blog.jpg" alt="">
+      <div class="conteneur">
+        <h1 class="bandeau__titre">Le blog du voyageur engagé</h1>
+        <p class="bandeau__texte">Conseils, inspirations et récits de voyages pour préparer votre prochaine aventure.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="filtres" data-filtres="liste-articles" role="group" aria-label="Filtrer les articles">
+          <button class="filtre" type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+          <button class="filtre" type="button" data-filtre="conseils" aria-pressed="false">Conseils</button>
+          <button class="filtre" type="button" data-filtre="recits" aria-pressed="false">Récits</button>
+          <button class="filtre" type="button" data-filtre="actualites" aria-pressed="false">Actualités</button>
+        </div>
+        <ul class="articles" id="liste-articles" data-liste-filtrable>
+          <li class="article" data-categories="conseils">
+            <img class="article__image" src="../assets/img/photos/blog-gestes.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette ">Conseils</span>
+              <h2 class="article__titre">10 gestes simples pour un voyage plus responsable</h2>
+              <p class="article__infos">12 mai 2026 · 5 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+          <li class="article" data-categories="recits">
+            <img class="article__image" src="../assets/img/photos/blog-perou.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette etiquette--orange">Récit</span>
+              <h2 class="article__titre">Notre immersion au Pérou</h2>
+              <p class="article__infos">28 avril 2026 · 7 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+          <li class="article" data-categories="actualites">
+            <img class="article__image" src="../assets/img/photos/blog-biodiversite.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette etiquette--vert">Actualité</span>
+              <h2 class="article__titre">Un nouveau partenariat pour la biodiversité</h2>
+              <p class="article__infos">15 avril 2026 · 4 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+          <li class="article" data-categories="conseils">
+            <img class="article__image" src="../assets/img/photos/blog-train.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette ">Conseils</span>
+              <h2 class="article__titre">Partir en train : 5 itinéraires en Europe</h2>
+              <p class="article__infos">2 avril 2026 · 6 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+          <li class="article" data-categories="recits">
+            <img class="article__image" src="../assets/img/photos/blog-maroc.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette etiquette--orange">Récit</span>
+              <h2 class="article__titre">Trois jours chez une famille du Haut Atlas</h2>
+              <p class="article__infos">20 mars 2026 · 8 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+          <li class="article" data-categories="actualites">
+            <img class="article__image" src="../assets/img/photos/blog-partenaire.jpg" alt="" loading="lazy">
+            <div class="article__contenu">
+              <span class="etiquette etiquette--vert">Actualité</span>
+              <h2 class="article__titre">Rencontre avec nos agences partenaires au Laos</h2>
+              <p class="article__infos">5 mars 2026 · 4 min de lecture</p>
+            </div>
+            <span class="bouton-rond" aria-hidden="true">→</span>
+          </li>
+        </ul>
+        <p class="aucun-resultat" data-aucun-resultat="liste-articles" hidden>Aucun article dans cette catégorie.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

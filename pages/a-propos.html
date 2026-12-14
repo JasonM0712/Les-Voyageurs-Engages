@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos | Les Voyageurs Engagés</title>
+  <meta name="description" content="Une équipe de passionnés, engagés pour un tourisme plus responsable depuis 2018.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien" href="../pages/voyages.html">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien entete__lien--actif" href="../pages/a-propos.html" aria-current="page">À propos</a></li>
+          <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU ===================== -->
+    <section class="bandeau">
+      <img class="bandeau__image" src="../assets/img/photos/bandeau-a-propos.jpg" alt="">
+      <div class="conteneur">
+        <h1 class="bandeau__titre">À propos de nous</h1>
+        <p class="bandeau__texte">Une équipe de passionnés, engagés pour un tourisme plus responsable.</p>
+      </div>
+    </section>
+
+    <section class="section" id="histoire">
+      <div class="conteneur histoire">
+        <img class="histoire__image" src="../assets/img/photos/histoire.jpg" alt="" loading="lazy">
+        <div class="histoire__texte">
+          <h2 class="titre-section">Notre histoire</h2>
+          <p>Depuis notre création à Lyon en 2018, nous organisons des voyages qui donnent du sens à la découverte : rencontrer, respecter les territoires et soutenir les populations qui nous accueillent.</p>
+          <p>Nous mettons en relation des voyageurs français avec des agences locales qui conçoivent des séjours sur mesure : petits groupes, hébergement chez l'habitant et transports bas carbone quand c'est possible.</p>
+          <a class="bouton bouton--vert" href="../pages/engagements.html">Découvrir nos engagements <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CHIFFRES CLÉS ===================== -->
+    <section class="section section--beige">
+      <div class="conteneur">
+        <ul class="chiffres">
+          <li class="chiffre">
+            <img src="../assets/img/icones/calendrier.svg" alt="">
+            <span class="chiffre__nombre">8 ans</span>
+            <span class="chiffre__label">d'expérience</span>
+          </li>
+          <li class="chiffre">
+            <img src="../assets/img/icones/globe.svg" alt="">
+            <span class="chiffre__nombre">45</span>
+            <span class="chiffre__label">pays</span>
+          </li>
+          <li class="chiffre">
+            <img src="../assets/img/icones/personnes.svg" alt="">
+            <span class="chiffre__nombre">180</span>
+            <span class="chiffre__label">partenaires locaux</span>
+          </li>
+          <li class="chiffre">
+            <img src="../assets/img/icones/feuille.svg" alt="">
+            <span class="chiffre__nombre">11 800</span>
+            <span class="chiffre__label">voyageurs engagés</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== ÉQUIPE ===================== -->
+    <section class="section" id="equipe">
+      <div class="conteneur">
+        <h2 class="titre-section section__entete">Notre équipe</h2>
+        <ul class="grille grille--4">
+          <li class="membre">
+            <span class="membre__initiales" aria-hidden="true">CD</span>
+            <div>
+              <h3>Claire Dumas</h3>
+              <p class="membre__role">Fondatrice et directrice</p>
+            </div>
+          </li>
+          <li class="membre">
+            <span class="membre__initiales" aria-hidden="true">IM</span>
+            <div>
+              <h3>Inès Martin</h3>
+              <p class="membre__role">Chargée CRM</p>
+            </div>
+          </li>
+          <li class="membre">
+            <span class="membre__initiales" aria-hidden="true">HB</span>
+            <div>
+              <h3>Hugo Bernard</h3>
+              <p class="membre__role">Community manager</p>
+            </div>
+          </li>
+          <li class="membre">
+            <span class="membre__initiales" aria-hidden="true">SH</span>
+            <div>
+              <h3>Samir Haddad</h3>
+              <p class="membre__role">Développeur</p>
+            </div>
+          </li>
+        </ul>
+        <p class="note-hypothese">Noms fictifs. L'agence compte 24 salariés.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PARTENAIRES ===================== -->
+    <section class="section section--beige" id="partenaires">
+      <div class="conteneur histoire">
+        <div class="histoire__texte">
+          <h2 class="titre-section">Nos partenaires</h2>
+          <p>180 agences locales, dans 45 pays, conçoivent nos voyages avec nous. Elles connaissent leur territoire mieux que personne et font vivre l'économie locale.</p>
+          <a class="bouton bouton--vert" href="../pages/contact.html">Devenir partenaire</a>
+        </div>
+        <img class="histoire__image" src="../assets/img/photos/blog-partenaire.jpg" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

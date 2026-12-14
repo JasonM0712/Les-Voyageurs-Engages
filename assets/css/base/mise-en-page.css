@@ -1,0 +1,103 @@
+/* =========================================================
+   MISE EN PAGE : conteneur, sections, grilles, utilitaires.
+   Le site est pensé « mobile d'abord » : les styles de base
+   sont pour le téléphone, puis on ajoute des règles pour
+   les écrans plus grands avec @media (min-width: …).
+   Points de rupture : 640px (tablette) et 1024px (ordinateur).
+   ========================================================= */
+
+/* Conteneur centré qui limite la largeur du contenu */
+.conteneur {
+  width: min(100% - 2.5rem, var(--largeur-max));
+  margin-inline: auto;
+}
+
+/* Espacement vertical d'une section */
+.section {
+  padding-block: var(--espace-xl);
+}
+
+.section--beige {
+  background-color: var(--beige);
+}
+
+.section--blanc {
+  background-color: var(--blanc);
+}
+
+/* En-tête de section : titre à gauche, lien à droite */
+.section__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-l);
+}
+
+/* ---- Grilles : 1 colonne sur mobile, plus sur grand écran ---- */
+.grille {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+@media (min-width: 640px) {
+  .grille--2,
+  .grille--3,
+  .grille--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grille--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grille--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Utilitaires ---- */
+
+/* Lien « Aller au contenu » : caché, visible seulement au clavier */
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: var(--espace-s);
+  z-index: 100;
+  padding: var(--espace-xs) var(--espace-s);
+  background: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  border-radius: var(--arrondi-petit);
+}
+
+.lien-evitement:focus {
+  top: var(--espace-s);
+}
+
+/* Texte caché à l'écran mais lu par les lecteurs d'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Note signalant une donnée inventée (hypothèse) */
+.note-hypothese {
+  margin-top: var(--espace-s);
+  font-size: var(--texte-petit);
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+/* Page de texte long (confidentialité, mentions légales) */
+.texte-legal {
+  display: grid;
+  gap: var(--espace-s);
+  max-width: 760px;
+}

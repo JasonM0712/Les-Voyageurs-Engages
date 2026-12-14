@@ -1,0 +1,211 @@
+/* =========================================================
+   PAGE MON ESPACE VOYAGEUR
+   - .espace        → menu à gauche + contenu à droite
+   - .espace__onglet → un bouton du menu (géré par onglets.js)
+   - .stats / .stat → les 3 tuiles du tableau de bord
+   - .reservation   → carte du prochain voyage
+   ========================================================= */
+
+.espace {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: start;
+}
+
+/* ---- Menu latéral ---- */
+.espace__menu {
+  display: flex;
+  gap: var(--espace-xs);
+  overflow-x: auto;                  /* défile horizontalement sur mobile */
+  padding: var(--espace-xs);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.espace__onglet {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  flex-shrink: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--arrondi-petit);
+  font-size: var(--texte-petit);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.espace__onglet img {
+  width: 20px;
+  height: 20px;
+}
+
+.espace__onglet:hover {
+  background-color: var(--beige);
+}
+
+/* Onglet sélectionné */
+.espace__onglet[aria-selected="true"] {
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .espace {
+    grid-template-columns: 250px 1fr;
+  }
+  .espace__menu {
+    flex-direction: column;
+    overflow: visible;
+    padding: var(--espace-s);
+  }
+}
+
+/* ---- Contenu ---- */
+.espace__panneau {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.espace__salut {
+  font-size: var(--titre-carte);
+}
+
+.espace__salut strong {
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: 400;
+  font-size: var(--titre-section);
+  color: var(--vert-fonce);
+}
+
+.espace__sous-titre {
+  margin-bottom: var(--espace-s);
+  font-size: var(--titre-carte);
+  color: var(--vert-fonce);
+}
+
+/* ---- Tuiles du tableau de bord ---- */
+.stats {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: var(--espace-m) var(--espace-s);
+  border-radius: var(--arrondi);
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.stat img {
+  width: 34px;
+  height: 34px;
+}
+
+.stat__nombre {
+  font-family: var(--police-titre);
+  font-size: 1.75rem;
+  color: var(--vert-fonce);
+}
+
+.stat__label {
+  font-size: var(--texte-petit);
+  font-weight: 500;
+}
+
+.stat--jaune { background-color: #F3F4C8; }
+.stat--orange { background-color: #FCDCCB; }
+.stat--vert { background-color: #DDE8DC; }
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---- Carte réservation ---- */
+.reservation {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.reservation__image {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  object-fit: cover;
+}
+
+.reservation__contenu {
+  display: grid;
+  gap: var(--espace-xs);
+  align-content: center;
+  justify-items: start;
+  padding: var(--espace-m);
+}
+
+@media (min-width: 640px) {
+  .reservation {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* ---- Mon impact voyageur ---- */
+.impact-voyageur {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.impact-voyageur__chiffres {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.impact-voyageur__nombre {
+  font-family: var(--police-titre);
+  font-size: 1.6rem;
+  color: var(--jaune);
+}
+
+.impact-voyageur .note-hypothese {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 640px) {
+  .impact-voyageur__chiffres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Liste vide (ex. aucune réservation passée) */
+.espace__vide {
+  padding: var(--espace-m);
+  border: 2px dashed var(--bordure);
+  border-radius: var(--arrondi);
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+.impact-voyageur .espace__sous-titre {
+  color: inherit;
+}

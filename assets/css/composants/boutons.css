@@ -1,0 +1,81 @@
+/* =========================================================
+   BOUTONS
+   .bouton                → bouton jaune (action principale)
+   .bouton--contour       → bouton transparent bordé de blanc (sur photo)
+   .bouton--vert          → bouton vert foncé (sur fond clair)
+   .bouton--petit         → version plus petite (en-tête)
+   .bouton--plein-largeur → prend toute la largeur
+   .bouton-rond           → petit rond jaune avec une flèche (cartes)
+   ========================================================= */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-xs);
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--jaune);
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.bouton:hover {
+  background-color: var(--jaune-survol);
+  border-color: var(--jaune-survol);
+  transform: translateY(-2px);
+}
+
+.bouton--contour {
+  background-color: transparent;
+  border-color: var(--blanc);
+  color: var(--blanc);
+}
+
+.bouton--contour:hover {
+  background-color: var(--blanc);
+  border-color: var(--blanc);
+  color: var(--vert-fonce);
+}
+
+.bouton--vert {
+  background-color: var(--vert-fonce);
+  border-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.bouton--vert:hover {
+  background-color: var(--vert);
+  border-color: var(--vert);
+}
+
+.bouton--petit {
+  padding: 0.45rem 1.1rem;
+  font-size: var(--texte-petit);
+}
+
+.bouton--plein-largeur {
+  width: 100%;
+}
+
+/* Petit rond jaune avec une flèche */
+.bouton-rond {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--transition);
+}
+
+.bouton-rond:hover {
+  transform: translateX(3px);
+}

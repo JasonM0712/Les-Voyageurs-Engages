@@ -1,0 +1,89 @@
+/* =========================================================
+   FORMULAIRES : champs, cases à cocher, messages d'erreur.
+   Utilisé par la page Contact, Mon espace et la newsletter.
+   ========================================================= */
+
+.formulaire {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+/* Deux champs côte à côte sur grand écran (ex. Nom + Prénom) */
+.formulaire__ligne {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+@media (min-width: 640px) {
+  .formulaire__ligne {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.formulaire__champ {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.formulaire__label {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+}
+
+.formulaire__saisie {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-petit);
+  background-color: var(--blanc);
+}
+
+.formulaire__saisie:focus {
+  border-color: var(--vert);
+  outline: 2px solid var(--vert);
+  outline-offset: 0;
+}
+
+textarea.formulaire__saisie {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Champ en erreur (classe ajoutée par formulaire.js) */
+.formulaire__saisie--erreur {
+  border-color: var(--erreur);
+}
+
+.formulaire__erreur {
+  min-height: 1.2em;
+  font-size: var(--texte-petit);
+  color: var(--erreur);
+}
+
+/* Case à cocher RGPD */
+.formulaire__case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-xs);
+  font-size: var(--texte-petit);
+}
+
+.formulaire__case input {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--vert-fonce);
+}
+
+.formulaire__obligatoire {
+  color: var(--orange);
+}
+
+/* Message de confirmation après l'envoi */
+.formulaire__succes {
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--beige);
+  font-weight: 500;
+}

@@ -1,0 +1,35 @@
+/* =========================================================
+   MAIN.CSS : le seul fichier CSS lié dans chaque page HTML.
+   Il importe tous les autres, dans cet ordre :
+   1. base        → charte (variables), remise à zéro, textes, grilles
+   2. composants  → éléments réutilisés partout (boutons, cartes…)
+   3. layout      → en-tête et pied de page (identiques sur toutes les pages)
+   4. pages       → styles propres à une seule page
+   ========================================================= */
+
+/* 1. Base */
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("base/typographie.css");
+@import url("base/mise-en-page.css");
+
+/* 2. Composants */
+@import url("composants/boutons.css");
+@import url("composants/bandeau.css");
+@import url("composants/cartes.css");
+@import url("composants/filtres.css");
+@import url("composants/formulaires.css");
+
+/* 3. Layout */
+@import url("layout/entete.css");
+@import url("layout/pied-de-page.css");
+
+/* 4. Pages */
+@import url("pages/accueil.css");
+@import url("pages/destinations.css");
+@import url("pages/engagements.css");
+@import url("pages/a-propos.css");
+@import url("pages/blog.css");
+@import url("pages/contact.css");
+@import url("pages/espace-client.css");
+@import url("pages/voyage.css");

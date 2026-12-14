@@ -1,13 +1,260 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Les Voyageurs engagés</title>
-    <link rel="stylesheet" href="/src/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voyager autrement | Les Voyageurs Engagés</title>
+  <meta name="description" content="Agence de voyages responsables : séjours sur mesure en petits groupes, chez l'habitant, avec nos agences locales partenaires.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/formulaire.js" defer></script>
 </head>
 <body>
-    
-    
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="index.html">
+        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien" href="pages/voyages.html">Nos voyages</a></li>
+          <li><a class="entete__lien" href="pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien" href="pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU D'ACCUEIL ===================== -->
+    <section class="bandeau bandeau--accueil">
+      <img class="bandeau__image" src="assets/img/photos/bandeau-accueil.jpg" alt="">
+      <div class="conteneur">
+        <h1 class="bandeau__titre">Voyager autrement</h1>
+        <p class="bandeau__texte">Des voyages authentiques, humains et responsables, pour découvrir le monde tout en le préservant.</p>
+        <div class="bandeau__boutons">
+          <a class="bouton" href="pages/voyages.html">Découvrir nos voyages <span aria-hidden="true">→</span></a>
+          <a class="bouton bouton--contour" href="pages/engagements.html">Nos engagements</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOS 4 ATOUTS ===================== -->
+    <div class="conteneur">
+      <ul class="atouts">
+        <li class="atout"><img src="assets/img/icones/feuille.svg" alt="">Tourisme responsable</li>
+        <li class="atout"><img src="assets/img/icones/personnes.svg" alt="">Rencontres locales</li>
+        <li class="atout"><img src="assets/img/icones/tente.svg" alt="">Petits groupes</li>
+        <li class="atout"><img src="assets/img/icones/globe.svg" alt="">Impact positif</li>
+      </ul>
+    </div>
+
+    <!-- ===================== DESTINATIONS PHARES ===================== -->
+    <section class="section">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2 class="titre-section">Nos destinations phares</h2>
+          <a class="lien-fleche" href="pages/destinations.html">Toutes les destinations →</a>
+        </div>
+        <ul class="grille grille--3">
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/amerique-latine.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <div class="carte__bas">
+                  <h3 class="carte__titre"><a class="carte__lien" href="pages/destinations.html">Amérique latine</a></h3>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/asie.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <div class="carte__bas">
+                  <h3 class="carte__titre"><a class="carte__lien" href="pages/destinations.html">Asie</a></h3>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/afrique.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <div class="carte__bas">
+                  <h3 class="carte__titre"><a class="carte__lien" href="pages/destinations.html">Afrique</a></h3>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== UN VOYAGE QUI A DU SENS ===================== -->
+    <section class="conteneur">
+      <div class="sens">
+        <img class="sens__image" src="assets/img/photos/sens.jpg" alt="" loading="lazy">
+        <div class="sens__texte">
+          <h2 class="sens__titre">Un voyage qui a du sens</h2>
+          <p>Chez Les Voyageurs Engagés, nous croyons qu'un voyage peut être une expérience unique, enrichissante et bénéfique pour les populations locales.</p>
+          <a class="bouton" href="pages/engagements.html">Découvrir nos engagements <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TYPES DE VOYAGES ===================== -->
+    <section class="section">
+      <div class="conteneur">
+        <h2 class="titre-section section__entete">Nos types de voyages</h2>
+        <div class="types-voyage">
+          <a class="type-voyage type-voyage--jaune" href="pages/voyages.html"><img src="assets/img/icones/randonnee.svg" alt="">Trek &amp; Randonnée</a>
+          <a class="type-voyage type-voyage--beige" href="pages/voyages.html"><img src="assets/img/icones/personnes.svg" alt="">Voyages en groupe</a>
+          <a class="type-voyage type-voyage--orange" href="pages/voyages.html"><img src="assets/img/icones/carte.svg" alt="">Voyages sur mesure</a>
+          <a class="type-voyage type-voyage--bleu" href="pages/voyages.html"><img src="assets/img/icones/pousse.svg" alt="">Immersion &amp; Rencontres</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INSPIRATIONS & CONSEILS ===================== -->
+    <section class="section section--beige">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2 class="titre-section">Inspirations &amp; conseils</h2>
+          <a class="lien-fleche" href="pages/blog.html">Tous les articles →</a>
+        </div>
+        <ul class="grille grille--3">
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/blog-gestes.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <span class="etiquette ">Conseils</span>
+                <h3 class="carte__titre"><a class="carte__lien" href="pages/blog.html">10 gestes simples pour un voyage plus responsable</a></h3>
+                <p class="carte__infos">12 mai 2026 · 5 min de lecture</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/blog-perou.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <span class="etiquette etiquette--orange">Récit</span>
+                <h3 class="carte__titre"><a class="carte__lien" href="pages/blog.html">Notre immersion au Pérou</a></h3>
+                <p class="carte__infos">28 avril 2026 · 7 min de lecture</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="carte">
+              <img class="carte__image" src="assets/img/photos/blog-biodiversite.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <span class="etiquette etiquette--vert">Actualité</span>
+                <h3 class="carte__titre"><a class="carte__lien" href="pages/blog.html">Un nouveau partenariat pour la biodiversité</a></h3>
+                <p class="carte__infos">15 avril 2026 · 4 min de lecture</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="pages/contact.html">FAQ et contact</a></li>
+          <li><a href="pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
 </body>
 </html>

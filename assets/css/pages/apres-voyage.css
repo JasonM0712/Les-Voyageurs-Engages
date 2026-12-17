@@ -1,0 +1,619 @@
+/* =========================================================
+   PAGE APRÈS VOYAGE (pages/apres-voyage.html)
+   Sections, dans l'ordre de la page :
+   1. .header-apres-voyage       → photo, « Bon retour », boutons
+      .card-header-apres-voyage  → carte récap du voyage
+   2. .impact-apres-voyage       → les 3 chiffres d'impact
+   3. .partage-voyage            → pile de polaroids + bouton avis
+   4. .quiz-apres-voyage / .quiz → le quiz « Prochaine envie »
+   5. .code-parainage            → le parrainage
+   ========================================================= */
+
+/* Bouton bordé de vert (sur fond clair) */
+.bouton--contour-vert {
+  background-color: transparent;
+  border-color: var(--vert-fonce);
+  color: var(--vert-fonce);
+}
+
+.bouton--contour-vert:hover {
+  background-color: var(--vert-fonce);
+  border-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+/* ---------------------------------------------------------
+   1. EN-TÊTE « BON RETOUR »
+   La photo est en fond, sous un dégradé vert pour que le texte reste lisible.
+   --------------------------------------------------------- */
+.header-apres-voyage {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: center;
+  padding: var(--espace-xl) max(1.25rem, (100% - var(--largeur-max)) / 2);
+  background:
+    linear-gradient(90deg, rgba(20, 40, 14, 0.9) 0%, rgba(20, 40, 14, 0.55) 60%, rgba(20, 40, 14, 0.25) 100%),
+    url("../../img/photos/bandeau-trek-perou.jpg") center / cover;
+  color: var(--blanc);
+}
+
+@media (min-width: 900px) {
+  .header-apres-voyage {
+    grid-template-columns: 1fr 340px;
+    min-height: 520px;
+  }
+}
+
+.container-header-apres-voyage {
+  display: grid;
+  gap: var(--espace-s);
+  justify-items: start;
+}
+
+/* « VOTRE CARNET DE RETOUR » */
+.container-header-apres-voyage h3 {
+  font-size: var(--texte-petit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jaune);
+}
+
+.container-header-apres-voyage h1 {
+  font-size: var(--titre-bandeau);
+}
+
+.container-header-apres-voyage p {
+  max-width: 46ch;
+  font-size: var(--texte-grand);
+}
+
+.button-header-apres-voyage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-xs);
+}
+
+/* ---- Carte récap du voyage ---- */
+.card-header-apres-voyage {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  color: var(--texte);
+}
+
+.card-header-apres-voyage__surtitre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.card-header-apres-voyage__titre {
+  font-family: var(--police-texte);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: none;
+  color: var(--vert-fonce);
+}
+
+/* Les 4 infos en grille 2 × 2 */
+.contenu-card-apres-voyage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-s);
+  font-size: var(--texte-petit);
+}
+
+.card-content-apres-voyage p:first-child {
+  color: var(--texte-doux);
+}
+
+.card-content-apres-voyage p:last-child {
+  font-weight: 700;
+}
+
+.status-apres-voyage {
+  width: fit-content;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--arrondi-rond);
+  background-color: #DDE8DC;
+  color: var(--vert-fonce);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   2. IMPACT
+   --------------------------------------------------------- */
+.impact-apres-voyage {
+  padding-block: var(--espace-xl);
+}
+
+.impact-apres-voyage h2 {
+  font-size: var(--titre-section);
+  color: var(--vert-fonce);
+}
+
+.impact-apres-voyage__intro {
+  margin: var(--espace-xs) 0 var(--espace-l);
+  font-size: var(--texte-grand);
+  color: var(--texte-doux);
+}
+
+.container-card-impact {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+@media (min-width: 900px) {
+  .container-card-impact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.impact-card {
+  display: grid;
+  gap: var(--espace-xs);
+  align-content: start;
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.impact-card__chiffre {
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--vert-fonce);
+}
+
+.impact-apres-voyage__transparence {
+  margin-top: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-petit);
+  background-color: var(--beige);
+}
+
+.impact-apres-voyage__transparence strong {
+  color: var(--vert-fonce);
+}
+
+/* ---------------------------------------------------------
+   3. RACONTEZ VOTRE VOYAGE (.partage-voyage)
+   - .partage-voyage__photos  → la pile de 3 photos
+   - .polaroid                → une photo avec son cadre blanc
+     .polaroid--gauche / --droite / --devant → position de chaque photo
+   - .partage-voyage__texte   → titre, texte, liste et bouton
+   --------------------------------------------------------- */
+
+.partage-voyage {
+  padding-block: var(--espace-xl);
+  background-color: var(--beige);
+}
+
+.partage-voyage__interieur {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: center;
+  width: min(100% - 2.5rem, var(--largeur-max));
+  margin-inline: auto;
+}
+
+/* Grand écran : photos à gauche, texte à droite */
+@media (min-width: 900px) {
+  .partage-voyage__interieur {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- La pile de photos ---- */
+.partage-voyage__photos {
+  position: relative;
+  height: 300px;               /* les photos sont placées en absolu dedans */
+  max-width: 420px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.polaroid {
+  position: absolute;
+  width: 58%;
+  margin: 0;
+  padding: 8px 8px 30px;       /* bord blanc, plus épais en bas comme un vrai polaroid */
+  background-color: var(--blanc);
+  box-shadow: 0 10px 24px rgba(33, 68, 23, 0.18);
+}
+
+.polaroid__photo {
+  width: 100%;
+  aspect-ratio: 1;             /* photo carrée */
+  object-fit: cover;
+}
+
+.polaroid__legende {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* Position et inclinaison de chaque photo */
+.polaroid--gauche {
+  top: 30px;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.polaroid--droite {
+  top: 0;
+  right: 0;
+  transform: rotate(5deg);
+}
+
+.polaroid--devant {
+  top: 90px;
+  left: 21%;
+  z-index: 1;                  /* passe devant les deux autres */
+  transform: rotate(-1deg);
+  box-shadow: 0 14px 30px rgba(33, 68, 23, 0.25);
+}
+
+@media (min-width: 640px) {
+  .partage-voyage__photos {
+    height: 400px;
+  }
+  .polaroid--devant {
+    top: 120px;
+  }
+}
+
+/* ---- Le texte ---- */
+.partage-voyage__texte {
+  display: grid;
+  gap: var(--espace-s);
+  justify-items: start;
+}
+
+.partage-voyage__titre {
+  font-size: var(--titre-section);
+  color: var(--vert-fonce);
+}
+
+.partage-voyage__intro {
+  font-size: var(--texte-grand);
+}
+
+.partage-voyage__liste {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+/* Petite étoile orange devant chaque avantage */
+.partage-voyage__avantage::before {
+  content: "★";
+  margin-right: var(--espace-xs);
+  color: var(--orange);
+}
+
+/* ---------------------------------------------------------
+   4. QUIZ « PROCHAINE ENVIE »
+   Les réponses sont créées par apres-voyage.js (.quiz__option).
+   --------------------------------------------------------- */
+.quiz-apres-voyage {
+  padding-block: var(--espace-xl);
+}
+
+.quiz-apres-voyage__interieur {
+  display: grid;
+  gap: var(--espace-l);
+  width: min(100% - 2.5rem, 860px);
+  margin-inline: auto;
+}
+
+.quiz-apres-voyage__entete {
+  display: grid;
+  gap: var(--espace-xs);
+  text-align: center;
+}
+
+.quiz-apres-voyage__entete h2 {
+  font-size: var(--titre-section);
+  color: var(--vert-fonce);
+}
+
+.quiz-apres-voyage__entete p {
+  font-size: var(--texte-grand);
+  color: var(--texte-doux);
+}
+
+/* La carte blanche du quiz */
+.quiz {
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+@media (min-width: 640px) {
+  .quiz {
+    padding: var(--espace-l);
+  }
+}
+
+.quiz__etape,
+.quiz__resultat {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+/* « Question 1 sur 3 » + barre de progression */
+.quiz__compteur {
+  margin-bottom: calc(-1 * var(--espace-s));
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--texte-doux);
+}
+
+.quiz__rail {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--beige);
+}
+
+.quiz__remplissage {
+  width: 0;                        /* la largeur est donnée par apres-voyage.js */
+  height: 100%;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--vert);
+  transition: width 0.3s ease;
+}
+
+/* La question et ses réponses */
+.quiz__groupe {
+  display: grid;
+  gap: var(--espace-s);
+  border: none;
+}
+
+.quiz__question {
+  margin-bottom: var(--espace-s);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.quiz__options {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+@media (min-width: 640px) {
+  .quiz__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Une réponse : le bouton radio est caché, c'est la carte qui change de couleur */
+.quiz__option {
+  position: relative;
+}
+
+.quiz__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.quiz__option-texte {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 72px;
+  padding: var(--espace-s);
+  border: 2px solid var(--bordure);
+  border-radius: var(--arrondi-petit);
+  background-color: var(--fond);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.quiz__option-texte:hover {
+  border-color: var(--vert);
+}
+
+.quiz__radio:checked + .quiz__option-texte {
+  border-color: var(--vert-fonce);
+  background-color: #F3F4C8;
+}
+
+.quiz__radio:focus-visible + .quiz__option-texte {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Boutons Précédent / Suivant */
+.quiz__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.quiz__suivant {
+  margin-left: auto;
+}
+
+.quiz__suivant:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Résultat */
+.quiz__surtitre {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.quiz__profil {
+  margin-top: calc(-1 * var(--espace-s));
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--vert-fonce);
+}
+
+.quiz__idee {
+  display: grid;
+  gap: 0.3rem;
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--bleu);
+}
+
+.quiz__idee .quiz__surtitre {
+  color: var(--vert-fonce);
+}
+
+.quiz__idee-texte {
+  font-size: var(--texte-grand);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   5. PARRAINAGE
+   --------------------------------------------------------- */
+.code-parainage {
+  padding: 0 1.25rem var(--espace-xl);
+}
+
+.code-parainage__interieur {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* empêche le contenu de déborder sur mobile */
+  gap: var(--espace-l);
+  align-items: center;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding: var(--espace-l) var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+@media (min-width: 900px) {
+  .code-parainage__interieur {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    padding: var(--espace-xl) var(--espace-l);
+  }
+}
+
+.code-parainage__contenu {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.code-parainage__contenu h2 {
+  font-size: var(--titre-section);
+  color: var(--jaune);
+}
+
+.code-parainage__contenu p {
+  font-size: var(--texte-grand);
+}
+
+.code-parainage__note {
+  font-size: var(--texte-petit) !important;
+  color: #DDE8DC;
+}
+
+/* La carte blanche avec le code */
+.code-parainage-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  color: var(--texte);
+}
+
+.code-parainage-form__formulaire {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+.code-parainage-form__label {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+}
+
+.code-parainage-form__ligne {
+  display: flex;
+  gap: var(--espace-xs);
+}
+
+.code-parainage-form__code {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--vert);
+  border-radius: var(--arrondi-petit);
+  background-color: var(--fond);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.code-parainage-form__copier {
+  padding: 0 1.1rem;
+  border-radius: var(--arrondi-petit);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+}
+
+.code-parainage-form__copier:hover {
+  background-color: var(--jaune-survol);
+}
+
+.code-parainage-form__message {
+  min-height: 1.2em;
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: #2E7D4F;
+}
+
+.code-parainage-form__bilan {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.code-parainage-form__bilan strong {
+  color: var(--vert-fonce);
+}
+
+/* Champ pour écrire sa destination (réponse « Une autre destination ») */
+.quiz__libre {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 420px;
+}
+
+.quiz__libre-label {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+}

@@ -18,6 +18,7 @@
   <!-- Scripts (defer = lancés une fois la page chargée) -->
   <script src="assets/js/menu.js" defer></script>
   <script src="assets/js/formulaire.js" defer></script>
+  <script src="assets/js/avis.js" defer></script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -26,7 +27,7 @@
   <header class="entete">
     <div class="conteneur entete__interieur">
       <a class="entete__logo" href="index.html">
-        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="208" height="40">
       </a>
 
       <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
@@ -36,6 +37,7 @@
           <li><a class="entete__lien" href="pages/engagements.html">Nos engagements</a></li>
           <li><a class="entete__lien" href="pages/a-propos.html">À propos</a></li>
           <li><a class="entete__lien" href="pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="pages/apres-voyage.html">Après voyage</a></li>
           <li><a class="entete__lien" href="pages/contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -154,8 +156,211 @@
       </div>
     </section>
 
+
+    <!-- ===================== AVIS DES VOYAGEURS ===================== -->
+    <!-- Géré par assets/js/avis.js. Prototype : les avis publiés restent dans le navigateur. -->
+    <section class="section section--beige" id="avis" data-avis>
+      <div class="conteneur">
+        <div class="section__entete">
+          <div>
+            <h2 class="titre-section">Ils ont voyagé avec nous</h2>
+            <div class="resume-avis">
+              <span class="resume-avis__moyenne" data-moyenne>4,5</span>
+              <div>
+                <p class="etoiles" data-etoiles-moyenne aria-hidden="true">★★★★★</p>
+                <p class="resume-avis__nombre"><span data-nombre-avis>6</span> avis de voyageurs</p>
+              </div>
+            </div>
+          </div>
+          <button class="bouton bouton--vert" type="button" data-ouvrir-publier aria-expanded="false" aria-controls="partager">Partager mon voyage</button>
+        </div>
+
+        <p class="formulaire__succes avis-merci" data-avis-merci role="status" hidden></p>
+
+        <!-- ===== Formulaire (caché tant qu'on n'a pas cliqué sur « Partager mon voyage ») ===== -->
+        <div class="publier" id="partager" data-publier hidden>
+          <h3 class="publier__titre">Racontez votre voyage</h3>
+
+          <form class="formulaire" data-formulaire-avis novalidate>
+            <div class="formulaire__ligne">
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="avis-prenom">Prénom <span class="formulaire__obligatoire">*</span></label>
+                <input class="formulaire__saisie" type="text" id="avis-prenom" autocomplete="given-name" maxlength="40" aria-describedby="erreur-avis-prenom">
+                <p class="formulaire__erreur" id="erreur-avis-prenom"></p>
+              </div>
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="avis-voyage">Votre voyage <span class="formulaire__obligatoire">*</span></label>
+                <select class="formulaire__saisie" id="avis-voyage" aria-describedby="erreur-avis-voyage">
+                  <option value="">Choisissez votre voyage</option>
+                  <option>Trek au Pérou</option>
+                  <option>Trek au Népal</option>
+                  <option>Immersion au Maroc</option>
+                  <option>Safari en Tanzanie</option>
+                  <option>Le Vietnam au fil de l'eau</option>
+                  <option>Randonnée des lacs slovènes</option>
+                  <option>Costa Rica chez l'habitant</option>
+                  <option>Villages du Laos</option>
+                </select>
+                <p class="formulaire__erreur" id="erreur-avis-voyage"></p>
+              </div>
+            </div>
+
+            <!-- Note : 5 étoiles (écrites de 5 à 1, voir avis.css) -->
+            <fieldset class="choix-note formulaire__champ" id="avis-note" aria-describedby="erreur-avis-note">
+              <legend class="formulaire__label">Votre note <span class="formulaire__obligatoire">*</span></legend>
+              <div class="choix-note__etoiles">
+                  <input class="choix-note__radio" type="radio" name="note" id="note-5" value="5">
+                  <label class="choix-note__etoile" for="note-5"><span aria-hidden="true">★</span><span class="visuellement-cache">5 étoiles sur 5</span></label>
+                  <input class="choix-note__radio" type="radio" name="note" id="note-4" value="4">
+                  <label class="choix-note__etoile" for="note-4"><span aria-hidden="true">★</span><span class="visuellement-cache">4 étoiles sur 5</span></label>
+                  <input class="choix-note__radio" type="radio" name="note" id="note-3" value="3">
+                  <label class="choix-note__etoile" for="note-3"><span aria-hidden="true">★</span><span class="visuellement-cache">3 étoiles sur 5</span></label>
+                  <input class="choix-note__radio" type="radio" name="note" id="note-2" value="2">
+                  <label class="choix-note__etoile" for="note-2"><span aria-hidden="true">★</span><span class="visuellement-cache">2 étoiles sur 5</span></label>
+                  <input class="choix-note__radio" type="radio" name="note" id="note-1" value="1">
+                  <label class="choix-note__etoile" for="note-1"><span aria-hidden="true">★</span><span class="visuellement-cache">1 étoile sur 5</span></label>
+              </div>
+              <p class="formulaire__erreur" id="erreur-avis-note"></p>
+            </fieldset>
+
+            <div class="formulaire__champ">
+              <label class="formulaire__label" for="avis-commentaire">Votre commentaire <span class="formulaire__obligatoire">*</span></label>
+              <textarea class="formulaire__saisie" id="avis-commentaire" maxlength="500" placeholder="Un moment marquant, une rencontre, un conseil pour les futurs voyageurs…" aria-describedby="erreur-avis-commentaire"></textarea>
+              <p class="compteur-caracteres" data-compteur-caracteres>0 / 500</p>
+              <p class="formulaire__erreur" id="erreur-avis-commentaire"></p>
+            </div>
+
+            <!-- Photos (facultatives, 5 max) : le label sert de zone cliquable -->
+            <div class="depot-photo">
+              <span class="formulaire__label">Vos photos de voyage (facultatif)</span>
+              <input class="depot-photo__champ" type="file" id="avis-photos" accept="image/*" multiple aria-describedby="erreur-avis-photos">
+              <label class="depot-photo__zone" for="avis-photos">
+                <img src="assets/img/icones/carte.svg" alt="">
+                <strong>Cliquez pour ajouter des photos</strong>
+                <span class="depot-photo__aide">Jusqu'à 5 photos · JPG, PNG ou WebP · 10 Mo max chacune</span>
+              </label>
+              <div class="depot-photo__miniatures" data-miniatures></div>
+              <p class="formulaire__erreur" id="erreur-avis-photos"></p>
+            </div>
+
+            <div class="formulaire__case">
+              <input type="checkbox" id="avis-accord" aria-describedby="erreur-avis-accord">
+              <label for="avis-accord">J'accepte que mon prénom, mon avis et mes photos soient publiés sur ce site. Je peux demander leur retrait à tout moment (voir la <a href="pages/confidentialite.html">politique de confidentialité</a>). <span class="formulaire__obligatoire">*</span></label>
+            </div>
+            <p class="formulaire__erreur" id="erreur-avis-accord"></p>
+
+            <button class="bouton bouton--vert" type="submit">Publier mon avis <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+
+        <!-- ===== Les avis ===== -->
+        <ul class="avis-liste" data-liste-avis>
+          <li data-note="5">
+            <article class="avis">
+              <div class="carrousel" data-carrousel>
+                <div class="carrousel__piste">
+                  <img class="carrousel__photo" src="assets/img/photos/blog-perou.jpg" alt="Photo 1 du voyage de Camille : Trek au Pérou" loading="lazy">
+                  <img class="carrousel__photo" src="assets/img/photos/perou.jpg" alt="Photo 2 du voyage de Camille : Trek au Pérou" loading="lazy">
+                  <img class="carrousel__photo" src="assets/img/photos/bandeau-trek-perou.jpg" alt="Photo 3 du voyage de Camille : Trek au Pérou" loading="lazy">
+                </div>
+                <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Photo précédente">‹</button>
+                <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Photo suivante">›</button>
+                <p class="carrousel__compteur">1 / 3</p>
+              </div>
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 5 sur 5">★★★★★</p>
+                <blockquote class="avis__commentaire">« Les nuits chez l'habitant dans la Vallée sacrée resteront notre plus beau souvenir. Guides adorables et groupe à taille humaine. »</blockquote>
+                <p class="avis__auteur"><strong>Camille</strong><span>Trek au Pérou · octobre 2026</span></p>
+              </div>
+            </article>
+          </li>
+          <li data-note="4">
+            <article class="avis">
+              <div class="carrousel" data-carrousel>
+                <div class="carrousel__piste">
+                  <img class="carrousel__photo" src="assets/img/photos/maroc.jpg" alt="Photo 1 du voyage de Thomas : Immersion au Maroc" loading="lazy">
+                  <img class="carrousel__photo" src="assets/img/photos/blog-maroc.jpg" alt="Photo 2 du voyage de Thomas : Immersion au Maroc" loading="lazy">
+                </div>
+                <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Photo précédente">‹</button>
+                <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Photo suivante">›</button>
+                <p class="carrousel__compteur">1 / 2</p>
+              </div>
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 4 sur 5">★★★★☆</p>
+                <blockquote class="avis__commentaire">« Trois jours dans un village du Haut Atlas et des repas partagés incroyables. Seul bémol : beaucoup de route le premier jour. »</blockquote>
+                <p class="avis__auteur"><strong>Thomas</strong><span>Immersion au Maroc · septembre 2026</span></p>
+              </div>
+            </article>
+          </li>
+          <li data-note="5">
+            <article class="avis">
+              <div class="carrousel" data-carrousel>
+                <div class="carrousel__piste">
+                  <img class="carrousel__photo" src="assets/img/photos/slovenie.jpg" alt="Photo 1 du voyage de Nadia : Randonnée des lacs slovènes" loading="lazy">
+                  <img class="carrousel__photo" src="assets/img/photos/blog-train.jpg" alt="Photo 2 du voyage de Nadia : Randonnée des lacs slovènes" loading="lazy">
+                </div>
+                <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Photo précédente">‹</button>
+                <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Photo suivante">›</button>
+                <p class="carrousel__compteur">1 / 2</p>
+              </div>
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 5 sur 5">★★★★★</p>
+                <blockquote class="avis__commentaire">« Tout en train depuis Lyon : facile, et tellement plus agréable que l'avion. Je recommande à 100 % ! »</blockquote>
+                <p class="avis__auteur"><strong>Nadia</strong><span>Randonnée des lacs slovènes · août 2026</span></p>
+              </div>
+            </article>
+          </li>
+          <li data-note="4">
+            <article class="avis">
+              <div class="carrousel" data-carrousel>
+                <div class="carrousel__piste">
+                  <img class="carrousel__photo" src="assets/img/photos/vietnam.jpg" alt="Photo 1 du voyage de Marc et Julie : Le Vietnam au fil de l'eau" loading="lazy">
+                </div>
+                <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Photo précédente">‹</button>
+                <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Photo suivante">›</button>
+                <p class="carrousel__compteur">1 / 1</p>
+              </div>
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 4 sur 5">★★★★☆</p>
+                <blockquote class="avis__commentaire">« Itinéraire très bien pensé entre la baie, les rizières et les rencontres. La préparation avant le départ pourrait être plus détaillée. »</blockquote>
+                <p class="avis__auteur"><strong>Marc et Julie</strong><span>Le Vietnam au fil de l'eau · juillet 2026</span></p>
+              </div>
+            </article>
+          </li>
+          <li data-note="5">
+            <article class="avis">
+              <div class="carrousel" data-carrousel>
+                <div class="carrousel__piste">
+                  <img class="carrousel__photo" src="assets/img/photos/tanzanie.jpg" alt="Photo 1 du voyage de Élise : Safari en Tanzanie" loading="lazy">
+                  <img class="carrousel__photo" src="assets/img/photos/afrique.jpg" alt="Photo 2 du voyage de Élise : Safari en Tanzanie" loading="lazy">
+                </div>
+                <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Photo précédente">‹</button>
+                <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Photo suivante">›</button>
+                <p class="carrousel__compteur">1 / 2</p>
+              </div>
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 5 sur 5">★★★★★</p>
+                <blockquote class="avis__commentaire">« Un safari loin des foules, avec un guide masaï passionné. On sent que l'argent reste vraiment sur place. »</blockquote>
+                <p class="avis__auteur"><strong>Élise</strong><span>Safari en Tanzanie · juin 2026</span></p>
+              </div>
+            </article>
+          </li>
+          <li data-note="4">
+            <article class="avis avis--sans-photo">
+              <div class="avis__contenu">
+                <p class="etoiles" aria-label="Note : 4 sur 5">★★★★☆</p>
+                <blockquote class="avis__commentaire">« Un rythme lent qui fait du bien. Les ateliers avec les artisans du village étaient le meilleur moment du séjour. »</blockquote>
+                <p class="avis__auteur"><strong>Hugo</strong><span>Villages du Laos · mai 2026</span></p>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <p class="note-hypothese">Avis d'exemple (fictifs).</p>
+      </div>
+    </section>
+
     <!-- ===================== INSPIRATIONS & CONSEILS ===================== -->
-    <section class="section section--beige">
+    <section class="section">
       <div class="conteneur">
         <div class="section__entete">
           <h2 class="titre-section">Inspirations &amp; conseils</h2>
@@ -195,13 +400,69 @@
         </ul>
       </div>
     </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <!-- Prototype : rien n'est envoyé. Version réelle : formulaire Brevo,
+         les envies cochées servent à personnaliser les e-mails. -->
+    <section class="section" id="newsletter">
+      <div class="conteneur">
+        <div class="inscription">
+          <div class="inscription__texte">
+            <h2 class="inscription__titre">Restez inspiré entre deux voyages</h2>
+            <p>Fini la newsletter identique pour tout le monde : dites-nous ce qui vous fait vibrer et recevez une idée de voyage par saison, choisie pour vous.</p>
+            <ul class="inscription__avantages">
+              <li>Des idées adaptées à vos envies</li>
+              <li>Des récits et conseils de voyageurs engagés</li>
+              <li>4 e-mails par an, désinscription en un clic</li>
+            </ul>
+          </div>
+
+          <div class="inscription__boite">
+            <form class="formulaire" data-formulaire data-succes="inscription-merci" data-enregistrer="newsletter" data-source="Accueil (bloc newsletter)" novalidate>
+              <div class="formulaire__ligne">
+                <div class="formulaire__champ">
+                  <label class="formulaire__label" for="inscription-prenom">Prénom</label>
+                  <input class="formulaire__saisie" type="text" id="inscription-prenom" name="prenom" autocomplete="given-name">
+                </div>
+                <div class="formulaire__champ">
+                  <label class="formulaire__label" for="inscription-email">E-mail <span class="formulaire__obligatoire">*</span></label>
+                  <input class="formulaire__saisie" type="email" id="inscription-email" name="email" autocomplete="email" required aria-describedby="erreur-inscription-email">
+                  <p class="formulaire__erreur" id="erreur-inscription-email"></p>
+                </div>
+              </div>
+
+              <fieldset class="inscription__envies">
+                <legend class="formulaire__label">Vos envies de voyage (facultatif)</legend>
+                <label class="envie"><input class="envie__case" type="checkbox" name="envies" value="trek"><span class="envie__texte">Trek &amp; Randonnée</span></label>
+                <label class="envie"><input class="envie__case" type="checkbox" name="envies" value="groupe"><span class="envie__texte">En groupe</span></label>
+                <label class="envie"><input class="envie__case" type="checkbox" name="envies" value="sur-mesure"><span class="envie__texte">Sur mesure</span></label>
+                <label class="envie"><input class="envie__case" type="checkbox" name="envies" value="immersion"><span class="envie__texte">Immersion &amp; Rencontres</span></label>
+              </fieldset>
+
+              <div class="formulaire__case">
+                <input type="checkbox" id="inscription-consentement" name="consentement" required aria-describedby="erreur-inscription-consentement">
+                <label for="inscription-consentement">J'accepte de recevoir la newsletter des Voyageurs Engagés. Mes données ne sont jamais revendues (voir la <a href="pages/confidentialite.html">politique de confidentialité</a>). <span class="formulaire__obligatoire">*</span></label>
+              </div>
+              <p class="formulaire__erreur" id="erreur-inscription-consentement"></p>
+
+              <button class="bouton bouton--vert bouton--plein-largeur" type="submit">Je m'inscris <span aria-hidden="true">→</span></button>
+            </form>
+
+            <div class="formulaire__succes" id="inscription-merci" tabindex="-1" hidden>
+              <p><strong>Bienvenue parmi les voyageurs engagés !</strong></p>
+              <p>Votre première inspiration arrive bientôt dans votre boîte mail.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
   <footer class="pied-de-page">
     <div class="conteneur pied-de-page__interieur">
       <div class="pied-de-page__marque">
-        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <img src="assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
         <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
       </div>
 
@@ -221,6 +482,7 @@
           <li><a href="pages/a-propos.html#histoire">Notre histoire</a></li>
           <li><a href="pages/a-propos.html#equipe">Notre équipe</a></li>
           <li><a href="pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="index.html#avis">Avis et photos de voyageurs</a></li>
           <li><a href="pages/espace-client.html">Mon espace voyageur</a></li>
         </ul>
       </div>
@@ -238,7 +500,7 @@
       <div>
         <h2 class="pied-de-page__titre">Newsletter</h2>
         <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
-        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" data-enregistrer="newsletter" data-source="Pied de page" novalidate>
           <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
           <div class="newsletter__champ">
             <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">

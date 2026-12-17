@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver un voyage | Les Voyageurs Engagés</title>
+  <meta name="description" content="Réservez votre voyage responsable : date de départ, voyageurs et options.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Sans defer : il faut être connecté pour réserver -->
+  <script src="../assets/js/compte.js"></script>
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+  <script src="../assets/js/reservation.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="208" height="40">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien" href="../pages/voyages.html">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/apres-voyage.html">Après voyage</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU (rempli par reservation.js) ===================== -->
+    <section class="bandeau">
+      <img class="bandeau__image" src="../assets/img/photos/bandeau-trek-perou.jpg" alt="" data-resa-bandeau>
+      <div class="conteneur">
+        <p class="reservation-etapes">Réservation</p>
+        <h1 class="bandeau__titre" data-resa-titre>Trek au Pérou</h1>
+        <p class="bandeau__texte">Choisissez votre départ : on s'occupe du reste avec notre agence partenaire sur place.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur resa">
+
+        <!-- ===================== FORMULAIRE ===================== -->
+        <form class="formulaire resa__formulaire" data-reservation novalidate>
+
+          <fieldset class="resa__bloc">
+            <legend class="resa__titre"><span class="resa__numero">1</span> Date de départ</legend>
+            <div class="resa__departs" data-resa-departs></div>
+            <p class="formulaire__erreur" id="erreur-resa-depart"></p>
+          </fieldset>
+
+          <fieldset class="resa__bloc">
+            <legend class="resa__titre"><span class="resa__numero">2</span> Voyageurs et options</legend>
+            <div class="formulaire__champ">
+              <label class="formulaire__label" for="resa-voyageurs">Nombre de voyageurs</label>
+              <select class="formulaire__saisie resa__select" id="resa-voyageurs">
+                <option value="1">1 voyageur</option>
+                <option value="2" selected>2 voyageurs</option>
+                <option value="3">3 voyageurs</option>
+                <option value="4">4 voyageurs</option>
+                <option value="5">5 voyageurs</option>
+                <option value="6">6 voyageurs</option>
+              </select>
+            </div>
+            <label class="formulaire__case"><input type="checkbox" id="resa-assurance"> <span>Assurance annulation (+ 4 % du prix du voyage)</span></label>
+            <label class="formulaire__case"><input type="checkbox" id="resa-train" checked> <span>Je préfère les trajets en train quand c'est possible (sans supplément)</span></label>
+          </fieldset>
+
+          <fieldset class="resa__bloc">
+            <legend class="resa__titre"><span class="resa__numero">3</span> Voyageur principal</legend>
+            <div class="formulaire__ligne">
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="resa-prenom">Prénom <span class="formulaire__obligatoire">*</span></label>
+                <input class="formulaire__saisie" type="text" id="resa-prenom" autocomplete="given-name" required aria-describedby="erreur-resa-prenom">
+                <p class="formulaire__erreur" id="erreur-resa-prenom"></p>
+              </div>
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="resa-nom">Nom <span class="formulaire__obligatoire">*</span></label>
+                <input class="formulaire__saisie" type="text" id="resa-nom" autocomplete="family-name" required aria-describedby="erreur-resa-nom">
+                <p class="formulaire__erreur" id="erreur-resa-nom"></p>
+              </div>
+            </div>
+            <div class="formulaire__ligne">
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="resa-email">E-mail <span class="formulaire__obligatoire">*</span></label>
+                <input class="formulaire__saisie" type="email" id="resa-email" autocomplete="email" required aria-describedby="erreur-resa-email">
+                <p class="formulaire__erreur" id="erreur-resa-email"></p>
+              </div>
+              <div class="formulaire__champ">
+                <label class="formulaire__label" for="resa-telephone">Téléphone <span class="formulaire__obligatoire">*</span></label>
+                <input class="formulaire__saisie" type="tel" id="resa-telephone" autocomplete="tel" placeholder="06 12 34 56 78" required aria-describedby="erreur-resa-telephone">
+                <p class="formulaire__erreur" id="erreur-resa-telephone"></p>
+              </div>
+            </div>
+            <div class="formulaire__champ">
+              <label class="formulaire__label" for="resa-message">Une demande particulière ? (régime alimentaire, mobilité…)</label>
+              <textarea class="formulaire__saisie resa__message" id="resa-message"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="formulaire__champ">
+            <label class="formulaire__case"><input type="checkbox" id="resa-conditions" aria-describedby="erreur-resa-conditions"> <span>J'accepte les <a href="confidentialite.html#conditions-de-vente">conditions de vente</a>. <span class="formulaire__obligatoire">*</span></span></label>
+            <p class="formulaire__erreur" id="erreur-resa-conditions"></p>
+          </div>
+
+          <button class="bouton bouton--vert resa__bouton" type="submit">Confirmer ma réservation <span aria-hidden="true">→</span></button>
+          <p class="note-hypothese">Prototype : aucun paiement en ligne. Un conseiller vous appelle sous 48 h pour l'acompte de 30 %.</p>
+        </form>
+
+        <!-- ===================== RÉCAPITULATIF ===================== -->
+        <aside class="resa__recap" aria-label="Récapitulatif">
+          <img class="resa__photo" src="../assets/img/photos/perou.jpg" alt="" data-resa-photo>
+          <div class="resa__recap-contenu">
+            <h2 class="resa__recap-titre" data-resa-nom>Trek au Pérou</h2>
+            <p class="carte__infos" data-resa-infos>15 jours · Groupe</p>
+            <dl class="resa__lignes">
+              <div><dt>Départ</dt><dd data-recap="depart">À choisir</dd></div>
+              <div><dt data-recap="calcul">2 × 2 490 €</dt><dd data-recap="voyage">4 980 €</dd></div>
+              <div data-recap-ligne-assurance hidden><dt>Assurance annulation</dt><dd data-recap="assurance">0 €</dd></div>
+              <div class="resa__total"><dt>Total</dt><dd data-recap="total">4 980 €</dd></div>
+              <div class="resa__acompte"><dt>Acompte à verser (30 %)</dt><dd data-recap="acompte">1 494 €</dd></div>
+            </dl>
+            <p class="resa__engagement">🌱 75 % du budget est dépensé sur place, auprès d'acteurs locaux.</p>
+          </div>
+        </aside>
+
+        <!-- ===================== CONFIRMATION (affichée après l'envoi) ===================== -->
+        <div class="resa__confirmation" data-resa-confirmation tabindex="-1" hidden>
+          <p class="resa__ok" aria-hidden="true">✓</p>
+          <h2 class="titre-section">Réservation confirmée !</h2>
+          <p>Merci <strong data-confirm="prenom"></strong>. Votre voyage <strong data-confirm="voyage"></strong> est réservé pour le <strong data-confirm="depart"></strong>.</p>
+          <p class="resa__numero-dossier">N° de dossier : <strong data-confirm="numero"></strong></p>
+          <p>Un conseiller vous appelle sous 48 h pour l'acompte et la préparation du voyage.</p>
+          <div class="resa__actions">
+            <a class="bouton bouton--vert" href="espace-client.html">Voir dans mon espace</a>
+            <a class="bouton bouton--contour-vert" href="voyages.html">Voir d'autres voyages</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../index.html#avis">Avis et photos de voyageurs</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" data-enregistrer="newsletter" data-source="Pied de page" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

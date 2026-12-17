@@ -1,0 +1,248 @@
+/* =========================================================
+   PAGE RÉSERVATION
+   - .resa          → formulaire à gauche + récapitulatif à droite
+   - .resa__bloc    → une étape (date, voyageurs, coordonnées)
+   - .resa__depart  → une date de départ (bouton radio en carte)
+   - .resa__recap   → récapitulatif du prix (collant sur ordinateur)
+   ========================================================= */
+
+.reservation-etapes {
+  display: inline-block;
+  margin-bottom: var(--espace-xs);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-size: var(--texte-petit);
+  font-weight: 700;
+}
+
+.resa {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .resa {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+/* ---- Étapes du formulaire ---- */
+.resa__formulaire {
+  gap: var(--espace-m);
+}
+
+.resa__bloc {
+  display: grid;
+  gap: var(--espace-s);
+  min-width: 0;
+  padding: var(--espace-m);
+  border: 0;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.resa__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  float: left;               /* la légende reste dans la carte */
+  width: 100%;
+  margin-bottom: var(--espace-xs);
+  font-size: var(--titre-carte);
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.resa__titre + * {
+  clear: both;
+}
+
+.resa__numero {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+  font-size: var(--texte-petit);
+}
+
+/* ---- Dates de départ ---- */
+.resa__departs {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+@media (min-width: 640px) {
+  .resa__departs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.resa__depart {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  padding: var(--espace-s);
+  border: 2px solid var(--bordure);
+  border-radius: var(--arrondi-petit);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.resa__depart:hover {
+  border-color: var(--vert);
+}
+
+.resa__depart input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--vert-fonce);
+}
+
+/* Date choisie */
+.resa__depart:has(input:checked) {
+  border-color: var(--vert-fonce);
+  background-color: #F3F4D6;
+}
+
+.resa__depart-texte {
+  display: grid;
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.resa__depart-texte strong {
+  font-size: var(--texte-normal);
+  color: var(--texte);
+}
+
+.resa__select {
+  max-width: 260px;
+}
+
+.resa__message {
+  min-height: 100px;
+}
+
+.resa__bouton {
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .resa__bouton {
+    justify-self: start;
+  }
+}
+
+/* ---- Récapitulatif ---- */
+.resa__recap {
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+@media (min-width: 960px) {
+  .resa__recap {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.resa__photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.resa__recap-contenu {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+}
+
+.resa__recap-titre {
+  font-size: var(--titre-carte);
+  color: var(--vert-fonce);
+}
+
+.resa__lignes {
+  display: grid;
+  gap: var(--espace-xs);
+  margin: 0;
+}
+
+.resa__lignes > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  font-size: var(--texte-petit);
+}
+
+.resa__lignes dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.resa__total {
+  padding-top: var(--espace-xs);
+  border-top: 1px solid var(--bordure);
+  font-size: var(--texte-grand) !important;
+  color: var(--vert-fonce);
+}
+
+.resa__acompte {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--arrondi-petit);
+  background-color: var(--beige);
+}
+
+.resa__engagement {
+  font-size: var(--texte-petit);
+  color: var(--vert);
+}
+
+/* ---- Confirmation (prend toute la largeur) ---- */
+.resa__confirmation {
+  grid-column: 1 / -1;
+  max-width: 720px;
+  display: grid;
+  gap: var(--espace-s);
+  justify-items: start;
+  padding: var(--espace-l);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.resa__ok {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.resa__numero-dossier {
+  padding: 0.5rem 1rem;
+  border-radius: var(--arrondi-petit);
+  background-color: var(--beige);
+}
+
+.resa__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-xs);
+}

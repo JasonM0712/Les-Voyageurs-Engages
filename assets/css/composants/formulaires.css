@@ -12,6 +12,7 @@
 .formulaire__ligne {
   display: grid;
   gap: var(--espace-s);
+  align-items: start;   /* les champs gardent leur hauteur, même si l'un a un message d'erreur */
 }
 
 @media (min-width: 640px) {

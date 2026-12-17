@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Après voyage | Les Voyageurs Engagés</title>
+  <meta name="description" content="Après votre voyage avec Les Voyageurs Engagés.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée, dans cet ordre)
+       quiz-donnees.js doit passer AVANT apres-voyage.js (questions du quiz) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+  <script src="../assets/js/quiz-donnees.js" defer></script>
+  <script src="../assets/js/apres-voyage.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="208" height="40">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien" href="../pages/voyages.html">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien entete__lien--actif" href="../pages/apres-voyage.html" aria-current="page">Après voyage</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== EN-TÊTE : BON RETOUR ===================== -->
+    <!-- Le prénom vient du lien de l'e-mail Brevo : apres-voyage.html?prenom=Camille -->
+    <div class="header-apres-voyage">
+        <div class="container-header-apres-voyage">
+            <h3>Votre carnet de retour</h3>
+            <h1>Bon retour,<br><span data-prenom>Jason</span> !</h1>
+            <p>Votre trek au Pérou est terminé, mais votre voyage continue. Découvrez ce qu'il a changé sur place, partagez vos souvenirs et imaginons ensemble la suite.</p>
+            <div class="button-header-apres-voyage">
+                <a class="bouton button-impact" href="#impact">Voir mon impact <span aria-hidden="true">→</span></a>
+                <a class="bouton bouton--contour button-prochain-voyage" href="#envie">Ma prochaine envie</a>
+            </div>
+        </div>
+
+        <!-- Carte récapitulative du voyage -->
+        <section class="card-header-apres-voyage" aria-labelledby="titre-recap">
+            <p class="card-header-apres-voyage__surtitre">Votre voyage</p>
+            <h2 class="card-header-apres-voyage__titre" id="titre-recap">Trek au Pérou</h2>
+            <div class="contenu-card-apres-voyage">
+                <div class="card-content-apres-voyage">
+                    <p>Dates</p>
+                    <p>4 – 18 oct. 2026</p>
+                </div>
+                <div class="card-content-apres-voyage">
+                    <p>Voyageurs</p>
+                    <p>2 personnes</p>
+                </div>
+                <div class="card-content-apres-voyage">
+                    <p>Groupe</p>
+                    <p>10 voyageurs</p>
+                </div>
+                <div class="card-content-apres-voyage">
+                    <p>Partenaire</p>
+                    <p>Agence de Cusco</p>
+                </div>
+            </div>
+            <p class="status-apres-voyage">Voyage terminé</p>
+        </section>
+    </div>
+
+    <!-- ===================== VOTRE IMPACT ===================== -->
+    <section class="impact-apres-voyage" id="impact">
+        <div class="conteneur">
+            <h2>Ce que votre voyage a changé</h2>
+            <p class="impact-apres-voyage__intro">Voyager autrement, ça se mesure. Voici le bilan de votre séjour au Pérou.</p>
+            <div class="container-card-impact">
+                <div class="impact-card">
+                    <img src="../assets/img/impact-carbone.svg" alt="" width="48" height="48">
+                    <p class="impact-card__chiffre">1,2 t</p>
+                    <p>de CO₂ évitées grâce aux bus et trains sur place plutôt que les vols intérieurs</p>
+                </div>
+                <div class="impact-card">
+                    <img src="../assets/img/impact-locale.svg" alt="" width="48" height="48">
+                    <p class="impact-card__chiffre">75 %</p>
+                    <p>de votre budget dépensé auprès de guides, familles et artisans locaux</p>
+                </div>
+                <div class="impact-card">
+                    <img src="../assets/img/impact-environnemental.svg" alt="" width="48" height="48">
+                    <p class="impact-card__chiffre">3</p>
+                    <p>familles quechuas qui vous ont accueillis dans la Vallée sacrée</p>
+                </div>
+            </div>
+            <p class="impact-apres-voyage__transparence"><strong>En toute transparence :</strong> votre vol Paris – Lima représente environ 2,4 t de CO₂ par personne.</p>
+            <p class="note-hypothese">Chiffres d'exemple (hypothèses), calculés pour chaque voyage dans la version finale.</p>
+        </div>
+    </section>
+
+    <!-- ===================== RACONTEZ VOTRE VOYAGE ===================== -->
+    <section class="partage-voyage">
+      <div class="partage-voyage__interieur">
+
+        <!-- Pile de 3 photos façon polaroid (images : assets/img/photos/) -->
+        <div class="partage-voyage__photos" aria-hidden="true">
+          <figure class="polaroid polaroid--gauche">
+            <img class="polaroid__photo" src="../assets/img/photos/perou.jpg" alt="">
+          </figure>
+          <figure class="polaroid polaroid--droite">
+            <img class="polaroid__photo" src="../assets/img/photos/bandeau-trek-perou.jpg" alt="">
+          </figure>
+          <figure class="polaroid polaroid--devant">
+            <img class="polaroid__photo" src="../assets/img/photos/blog-perou.jpg" alt="">
+            <figcaption class="polaroid__legende">Machu Picchu, 14 oct.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Texte + bouton vers le formulaire d'avis de l'accueil -->
+        <div class="partage-voyage__texte">
+          <h2 class="partage-voyage__titre">Racontez votre voyage</h2>
+          <p class="partage-voyage__intro">Vos plus belles photos et quelques mots suffisent. Votre avis inspire les futurs voyageurs engagés et fait connaître le travail de nos partenaires locaux.</p>
+          <ul class="partage-voyage__liste">
+            <li class="partage-voyage__avantage">Une note de 1 à 5 étoiles</li>
+            <li class="partage-voyage__avantage">Jusqu'à 5 photos, qui défilent sur votre avis</li>
+            <li class="partage-voyage__avantage">Publié sur la page d'accueil, avec votre prénom</li>
+          </ul>
+          <a class="bouton bouton--vert" href="../index.html#partager">Partager mes photos et mon avis <span aria-hidden="true">→</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ « PROCHAINE ENVIE » ===================== -->
+    <!-- Questions et profils : assets/js/quiz-donnees.js
+         Le quiz est géré par apres-voyage.js, qui enregistre le résultat pour l'admin. -->
+    <section class="quiz-apres-voyage" id="envie">
+        <div class="quiz-apres-voyage__interieur">
+            <div class="quiz-apres-voyage__entete">
+                <h2>Quelle sera votre prochaine envie ?</h2>
+                <p>4 questions, 30 secondes, et une idée de voyage qui vous ressemble.</p>
+            </div>
+
+            <div class="quiz" data-quiz>
+                <!-- Partie « questions » -->
+                <div class="quiz__etape" data-quiz-etape>
+                    <p class="quiz__compteur" data-quiz-compteur>Question 1 sur 4</p>
+                    <div class="quiz__rail">
+                        <div class="quiz__remplissage" data-quiz-progression></div>
+                    </div>
+
+                    <fieldset class="quiz__groupe">
+                        <legend class="quiz__question" data-quiz-question tabindex="-1"></legend>
+                        <div class="quiz__options" data-quiz-options></div>
+                    </fieldset>
+
+                    <div class="quiz__boutons">
+                        <button class="bouton bouton--contour-vert" type="button" data-quiz-precedent hidden>← Précédent</button>
+                        <button class="bouton bouton--vert quiz__suivant" type="button" data-quiz-suivant disabled>Question suivante →</button>
+                    </div>
+                </div>
+
+                <!-- Partie « résultat » (cachée au départ) -->
+                <div class="quiz__resultat" data-quiz-resultat hidden>
+                    <p class="quiz__surtitre">Votre profil</p>
+                    <h3 class="quiz__profil" data-quiz-profil tabindex="-1"></h3>
+                    <p data-quiz-description></p>
+                    <div class="quiz__idee">
+                        <p class="quiz__surtitre">Une idée de voyage pour vous</p>
+                        <p class="quiz__idee-texte" data-quiz-idee></p>
+                    </div>
+                    <div class="quiz__boutons">
+                        <a class="bouton bouton--vert" href="voyages.html">Voir ce voyage <span aria-hidden="true">→</span></a>
+                        <button class="bouton bouton--contour-vert" type="button" data-quiz-recommencer>Recommencer</button>
+                    </div>
+                    <p class="note-hypothese">Exemples de séjours (hypothèses).</p>
+                </div>
+
+                <noscript><p>Activez JavaScript pour faire le quiz.</p></noscript>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PARRAINAGE ===================== -->
+    <section class="code-parainage">
+      <div class="code-parainage__interieur">
+        <div class="code-parainage__contenu">
+          <h2>Faites voyager vos proches autrement</h2>
+          <p>Parrainez un ami : pour chaque voyage réservé avec votre code, nous reversons 50 € à un projet local choisi par nos partenaires. Votre ami reçoit un carnet de préparation offert.</p>
+          <p class="code-parainage__note">Pas de remise, pas de surenchère : un geste qui reste sur place.</p>
+        </div>
+
+        <div class="code-parainage-form">
+          <form class="code-parainage-form__formulaire" data-parrainage>
+            <label class="code-parainage-form__label" for="code-parrainage">Votre code de parrainage</label>
+            <div class="code-parainage-form__ligne">
+              <input class="code-parainage-form__code" type="text" id="code-parrainage" value="JASON-ENGAGE" readonly data-code-parrainage>
+              <button class="code-parainage-form__copier" type="submit">Copier</button>
+            </div>
+            <p class="code-parainage-form__message" data-message-copie role="status"></p>
+          </form>
+          <p class="code-parainage-form__bilan">Déjà <strong>1 ami</strong> parrainé · 50 € reversés au projet de reboisement de Cusco</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../index.html#avis">Avis et photos de voyageurs</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" data-enregistrer="newsletter" data-source="Pied de page" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

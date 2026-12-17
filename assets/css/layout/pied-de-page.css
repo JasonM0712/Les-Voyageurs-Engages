@@ -15,7 +15,8 @@
 }
 
 .pied-de-page__marque img {
-  width: 170px;
+  width: 200px;
+  height: auto;
   margin-bottom: var(--espace-s);
 }
 

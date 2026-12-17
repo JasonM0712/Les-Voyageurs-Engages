@@ -26,7 +26,7 @@
   <header class="entete">
     <div class="conteneur entete__interieur">
       <a class="entete__logo" href="../index.html">
-        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="208" height="40">
       </a>
 
       <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
@@ -36,6 +36,7 @@
           <li><a class="entete__lien entete__lien--actif" href="../pages/engagements.html" aria-current="page">Nos engagements</a></li>
           <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
           <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/apres-voyage.html">Après voyage</a></li>
           <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -133,7 +134,7 @@
   <footer class="pied-de-page">
     <div class="conteneur pied-de-page__interieur">
       <div class="pied-de-page__marque">
-        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
         <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
       </div>
 
@@ -153,6 +154,7 @@
           <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
           <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
           <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../index.html#avis">Avis et photos de voyageurs</a></li>
           <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
         </ul>
       </div>
@@ -170,7 +172,7 @@
       <div>
         <h2 class="pied-de-page__titre">Newsletter</h2>
         <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
-        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" data-enregistrer="newsletter" data-source="Pied de page" novalidate>
           <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
           <div class="newsletter__champ">
             <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">

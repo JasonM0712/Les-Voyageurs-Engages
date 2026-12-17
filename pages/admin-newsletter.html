@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin : newsletter | Les Voyageurs Engagés</title>
+  <!-- Page interne : les moteurs de recherche ne doivent pas l'indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Sans defer : renvoie vers la connexion admin si besoin -->
+  <script src="../assets/js/compte.js"></script>
+  <script src="../assets/js/admin-donnees.js" defer></script>
+  <script src="../assets/js/admin-pages.js" defer></script>
+</head>
+<body class="page-admin">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="admin" data-admin-page="newsletter">
+
+    <!-- ===================== MENU ADMIN (identique sur les 5 pages) ===================== -->
+    <aside class="admin__menu">
+      <div class="admin__logo">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+        <p class="admin__badge">Espace admin</p>
+      </div>
+
+      <nav aria-label="Menu admin">
+        <ul class="admin__liens">
+          <li><a class="admin__lien" href="admin-accueil.html">Vue d'ensemble</a></li>
+          <li><a class="admin__lien" href="admin.html">Quiz « Prochaine envie »</a></li>
+          <li><a class="admin__lien" href="admin-avis.html">Avis voyageurs</a></li>
+          <li><a class="admin__lien admin__lien--actif" href="admin-newsletter.html" aria-current="page">Newsletter</a></li>
+          <li><a class="admin__lien" href="admin-clients.html">Clients</a></li>
+        </ul>
+      </nav>
+
+      <a class="admin__retour" href="../index.html">← Retour au site</a>
+      <a class="admin__deconnexion" href="admin-connexion.html" data-deconnexion-admin>Se déconnecter</a>
+    </aside>
+
+    <!-- ===================== CONTENU ===================== -->
+    <main class="admin__contenu" id="contenu">
+
+      <div class="admin-entete">
+        <div>
+          <p class="admin-entete__fil">Tableau de bord · Brevo</p>
+          <h1 class="admin-entete__titre">Newsletter</h1>
+        </div>
+      </div>
+
+      <ul class="kpis">
+        <li class="kpi">
+          <span class="kpi__label">Contacts dans la base</span>
+          <span class="kpi__valeur" data-kpi="contacts">…</span>
+          <span class="kpi__detail" data-kpi="contactsDetail"></span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Taux d'ouverture</span>
+          <span class="kpi__valeur" data-kpi="ouverture">…</span>
+          <span class="kpi__detail" data-kpi="ouvertureDetail"></span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Taux de clic</span>
+          <span class="kpi__valeur" data-kpi="clic">…</span>
+          <span class="kpi__detail">annexe E : newsletter identique pour tous</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Nouveaux inscrits (30 j)</span>
+          <span class="kpi__valeur" data-kpi="nouveaux">…</span>
+          <span class="kpi__detail kpi__detail--hausse" data-kpi="nouveauxDetail"></span>
+        </li>
+      </ul>
+
+      <div class="admin-ligne">
+        <section class="panneau">
+          <div>
+            <h2 class="panneau__titre">D'où viennent les inscriptions</h2>
+            <p class="panneau__sous-titre">Formulaire utilisé · 30 derniers jours</p>
+          </div>
+          <div class="barres" data-sources></div>
+        </section>
+
+        <section class="panneau">
+          <div>
+            <h2 class="panneau__titre">Envies déclarées</h2>
+            <p class="panneau__sous-titre">Pour envoyer des idées adaptées au lieu d'une newsletter identique</p>
+          </div>
+          <ul class="colonnes" data-envies></ul>
+        </section>
+      </div>
+
+      <section class="panneau">
+        <div>
+          <h2 class="panneau__titre">Inscriptions faites sur ce navigateur</h2>
+          <p class="panneau__sous-titre">Bloc newsletter de l'accueil et pied de page</p>
+        </div>
+        <div class="tableau-conteneur">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 15%">Prénom</th>
+                <th scope="col" style="width: 27%">E-mail</th>
+                <th scope="col" style="width: 26%">Envies</th>
+                <th scope="col" style="width: 17%">Source</th>
+                <th scope="col" style="width: 15%">Date</th>
+              </tr>
+            </thead>
+            <tbody data-inscrits></tbody>
+          </table>
+        </div>
+        <p class="vide" data-inscrits-vide hidden>Aucune inscription sur ce navigateur pour l'instant.</p>
+      </section>
+
+      <p class="note-hypothese">
+        Données d'exemple (hypothèses) + ce qui a été fait sur ce navigateur (localStorage).
+        Dans la vraie version, tout viendrait d'un serveur et l'espace admin serait protégé par un mot de passe.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

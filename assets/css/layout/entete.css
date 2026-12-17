@@ -1,7 +1,7 @@
 /* =========================================================
    EN-TÊTE : barre verte en haut de toutes les pages.
    Mobile : logo + icônes + bouton « burger » qui ouvre le menu.
-   Ordinateur (1024px et +) : le menu s'affiche en ligne.
+   Grand écran (1200px et +) : le menu s'affiche en ligne.
    ========================================================= */
 
 .entete {
@@ -22,8 +22,8 @@
 }
 
 .entete__logo img {
-  width: 150px;
-  height: auto;
+  width: auto;
+  height: 34px;
 }
 
 /* ---- Menu (caché sur mobile tant qu'il n'est pas ouvert) ---- */
@@ -125,10 +125,10 @@
   }
 }
 
-/* ---- Ordinateur : menu en ligne, burger caché ---- */
-@media (min-width: 1024px) {
+/* ---- Grand écran : menu en ligne, burger caché ---- */
+@media (min-width: 1200px) {
   .entete__logo img {
-    width: 170px;
+    height: 40px;
   }
 
   .entete__menu,

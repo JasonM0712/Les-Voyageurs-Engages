@@ -131,3 +131,100 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* ---- Newsletter (bloc « Restez inspiré ») ----
+   .inscription         → le grand bloc vert
+   .inscription__boite  → la carte blanche du formulaire
+   .envie               → une envie à cocher, en forme de pastille */
+.inscription {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: center;
+  padding: var(--espace-l) var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.inscription__texte {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.inscription__titre {
+  font-size: var(--titre-section);
+  color: var(--jaune);
+}
+
+.inscription__avantages {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+/* Petite coche jaune devant chaque avantage */
+.inscription__avantages li::before {
+  content: "✓";
+  margin-right: var(--espace-xs);
+  color: var(--jaune);
+  font-weight: 700;
+}
+
+.inscription__boite {
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  color: var(--texte);
+}
+
+.inscription__envies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+  border: none;
+}
+
+.inscription__envies legend {
+  margin-bottom: var(--espace-xs);
+}
+
+/* La case est cachée visuellement : c'est la pastille qui change de couleur */
+.envie__case {
+  position: absolute;
+  opacity: 0;
+}
+
+.envie__texte {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-rond);
+  font-size: var(--texte-petit);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.envie__texte:hover {
+  background-color: var(--beige);
+}
+
+.envie__case:checked + .envie__texte {
+  border-color: var(--jaune);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+}
+
+.envie__case:focus-visible + .envie__texte {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .inscription {
+    grid-template-columns: 1fr 1.1fr;
+    padding: var(--espace-xl) var(--espace-l);
+  }
+  .inscription__boite {
+    padding: var(--espace-l);
+  }
+}

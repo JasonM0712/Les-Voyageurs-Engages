@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin : vue d'ensemble | Les Voyageurs Engagés</title>
+  <!-- Page interne : les moteurs de recherche ne doivent pas l'indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Sans defer : renvoie vers la connexion admin si besoin -->
+  <script src="../assets/js/compte.js"></script>
+  <script src="../assets/js/quiz-donnees.js" defer></script>
+  <script src="../assets/js/admin-donnees.js" defer></script>
+  <script src="../assets/js/admin-pages.js" defer></script>
+</head>
+<body class="page-admin">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="admin" data-admin-page="accueil">
+
+    <!-- ===================== MENU ADMIN (identique sur les 5 pages) ===================== -->
+    <aside class="admin__menu">
+      <div class="admin__logo">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+        <p class="admin__badge">Espace admin</p>
+      </div>
+
+      <nav aria-label="Menu admin">
+        <ul class="admin__liens">
+          <li><a class="admin__lien admin__lien--actif" href="admin-accueil.html" aria-current="page">Vue d'ensemble</a></li>
+          <li><a class="admin__lien" href="admin.html">Quiz « Prochaine envie »</a></li>
+          <li><a class="admin__lien" href="admin-avis.html">Avis voyageurs</a></li>
+          <li><a class="admin__lien" href="admin-newsletter.html">Newsletter</a></li>
+          <li><a class="admin__lien" href="admin-clients.html">Clients</a></li>
+        </ul>
+      </nav>
+
+      <a class="admin__retour" href="../index.html">← Retour au site</a>
+      <a class="admin__deconnexion" href="admin-connexion.html" data-deconnexion-admin>Se déconnecter</a>
+    </aside>
+
+    <!-- ===================== CONTENU ===================== -->
+    <main class="admin__contenu" id="contenu">
+
+      <div class="admin-entete">
+        <div>
+          <p class="admin-entete__fil">Tableau de bord</p>
+          <h1 class="admin-entete__titre">Vue d'ensemble</h1>
+        </div>
+      </div>
+
+      <!-- Objectif de la campagne (annexe A) -->
+      <section class="objectif">
+        <div>
+          <p class="objectif__label">Objectif de la campagne de fidélisation</p>
+          <h2 class="objectif__titre titre-simple">Taux de réachat à 3 ans : <span data-kpi="reachat"></span> → <span data-kpi="objectifReachat"></span> fin 2029</h2>
+        </div>
+        <div class="objectif__piste" role="img" data-objectif-aria>
+          <div class="objectif__remplie" data-objectif-barre></div>
+          <span class="objectif__repere" data-objectif-repere>Objectif</span>
+        </div>
+        <p class="objectif__aide">Source : annexe A (25 % aujourd'hui). Chaque outil ci-dessous sert à faire revenir les clients.</p>
+      </section>
+
+      <!-- Raccourcis vers les autres pages -->
+      <ul class="raccourcis">
+        <li><a class="raccourci" href="admin.html"><span class="raccourci__label">Quiz terminés (30 j)</span><span class="raccourci__valeur" data-kpi="quiz">…</span><span class="raccourci__lien">Voir le quiz →</span></a></li>
+        <li><a class="raccourci" href="admin-avis.html"><span class="raccourci__label">Note moyenne des avis</span><span class="raccourci__valeur" data-kpi="noteAvis">…</span><span class="raccourci__lien"><span data-kpi="nombreAvis"></span> avis →</span></a></li>
+        <li><a class="raccourci" href="admin-newsletter.html"><span class="raccourci__label">Nouveaux inscrits newsletter (30 j)</span><span class="raccourci__valeur" data-kpi="inscrits">…</span><span class="raccourci__lien">Voir la newsletter →</span></a></li>
+        <li><a class="raccourci" href="admin-clients.html"><span class="raccourci__label">Clients actifs</span><span class="raccourci__valeur" data-kpi="clients">…</span><span class="raccourci__lien">Voir les clients →</span></a></li>
+      </ul>
+
+      <!-- Activité enregistrée sur ce navigateur -->
+      <section class="panneau">
+        <div>
+          <h2 class="panneau__titre">Dernières activités sur ce navigateur</h2>
+          <p class="panneau__sous-titre">Avis, quiz, inscriptions et messages faits sur le site depuis cet ordinateur</p>
+        </div>
+        <ul class="activites" data-activites></ul>
+        <p class="vide" data-activites-vide hidden>Rien pour l'instant : publiez un avis, faites le quiz ou inscrivez-vous à la newsletter sur le site.</p>
+      </section>
+
+      <p class="note-hypothese">
+        Données d'exemple (hypothèses) + ce qui a été fait sur ce navigateur (localStorage).
+        Dans la vraie version, tout viendrait d'un serveur et l'espace admin serait protégé par un mot de passe.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/* =========================================================
+   AVIS DES VOYAGEURS (section « Ils ont voyagé avec nous » de l'accueil)
+   - .resume-avis  → note moyenne + nombre d'avis
+   - .avis         → la carte d'un avis : photos en « polaroid » à gauche,
+                     témoignage à droite (différent des cartes destinations)
+   - .carrousel    → les photos d'un avis, qu'on fait glisser (swipe)
+   - .etoiles      → étoiles en lecture seule
+   - .publier      → le formulaire « Partager mon voyage » (caché au départ)
+   - .choix-note   → les 5 étoiles cliquables
+   - .depot-photo  → l'ajout des photos + les miniatures
+   ========================================================= */
+
+/* ---- En-tête de la section ---- */
+.resume-avis {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-top: var(--espace-xs);
+}
+
+.resume-avis__moyenne {
+  font-family: var(--police-titre);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--vert-fonce);
+}
+
+.resume-avis__nombre {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.etoiles {
+  color: var(--orange);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+/* ---- Liste des avis : 1 colonne, puis 2 ---- */
+.avis-liste {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+@media (min-width: 1024px) {
+  .avis-liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- Carte d'un avis ---- */
+.avis {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--espace-s);
+  align-items: start;
+  height: 100%;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+}
+
+/* Grand guillemet décoratif en haut à droite */
+.avis::after {
+  content: "\201C";
+  position: absolute;
+  top: 0.2rem;
+  right: 1rem;
+  font-family: var(--police-titre);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--orange);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Avis que le visiteur vient de publier */
+.avis--nouveau {
+  outline: 3px solid var(--jaune);
+}
+
+.avis__contenu {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+.avis__commentaire {
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.avis__auteur {
+  display: grid;
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.avis__auteur strong {
+  font-size: var(--texte-normal);
+  color: var(--vert-fonce);
+}
+
+@media (min-width: 640px) {
+  .avis {
+    grid-template-columns: 180px 1fr;
+    gap: var(--espace-m);
+    padding: var(--espace-m);
+  }
+}
+
+/* Avis sans photo : le texte prend toute la largeur
+   (placé après le @media pour passer devant la règle du dessus) */
+.avis.avis--sans-photo {
+  grid-template-columns: 1fr;
+}
+
+/* =========================================================
+   CARROUSEL DE PHOTOS (style polaroid)
+   La « piste » défile horizontalement : on glisse au doigt
+   ou on clique sur les flèches. scroll-snap aligne chaque photo.
+   ========================================================= */
+
+.carrousel {
+  position: relative;
+  padding: 6px 6px 22px;        /* bord blanc du polaroid, plus épais en bas */
+  background-color: var(--blanc);
+  box-shadow: 0 6px 18px rgba(33, 68, 23, 0.18);
+  transform: rotate(-2.5deg);
+}
+
+/* Un avis sur deux penche de l'autre côté */
+.avis-liste > li:nth-child(even) .carrousel {
+  transform: rotate(2deg);
+}
+
+.carrousel__piste {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;         /* cache la barre de défilement (Firefox) */
+}
+
+.carrousel__piste::-webkit-scrollbar {
+  display: none;                 /* cache la barre de défilement (Chrome, Edge) */
+}
+
+.carrousel__photo {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+/* Flèches précédent / suivant */
+.carrousel__bouton {
+  position: absolute;
+  top: calc(50% - 8px);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--vert-fonce);
+  font-weight: 700;
+  transform: translateY(-50%);
+  transition: opacity var(--transition);
+}
+
+.carrousel__bouton--precedent { left: 10px; }
+.carrousel__bouton--suivant { right: 10px; }
+
+.carrousel__bouton:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* « 2 / 3 » en bas du polaroid */
+.carrousel__compteur {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* =========================================================
+   FORMULAIRE « PARTAGER MON VOYAGE »
+   ========================================================= */
+
+.publier {
+  margin-bottom: var(--espace-l);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+}
+
+.publier__titre {
+  margin-bottom: var(--espace-m);
+  font-size: var(--titre-carte);
+}
+
+@media (min-width: 640px) {
+  .publier {
+    padding: var(--espace-l);
+  }
+}
+
+/* Message après publication */
+.avis-merci {
+  margin-bottom: var(--espace-m);
+}
+
+/* ---- Étoiles cliquables ----
+   Les étoiles sont écrites de 5 à 1 puis remises dans l'ordre avec
+   row-reverse : ainsi « ~ » colore toutes les étoiles avant celle choisie. */
+.choix-note {
+  border: none;
+}
+
+.choix-note__etoiles {
+  display: flex;
+  flex-direction: row-reverse;
+  width: fit-content;
+  gap: 0.2rem;
+}
+
+.choix-note__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.choix-note__etoile {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--bordure);
+  cursor: pointer;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.choix-note__etoile:hover {
+  transform: scale(1.15);
+}
+
+.choix-note__radio:checked ~ .choix-note__etoile,
+.choix-note__etoile:hover,
+.choix-note__etoile:hover ~ .choix-note__etoile {
+  color: var(--orange);
+}
+
+.choix-note__radio:focus-visible + .choix-note__etoile {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Ajout des photos ---- */
+.depot-photo {
+  display: grid;
+  gap: var(--espace-xs);
+}
+
+.depot-photo__champ {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.depot-photo__zone {
+  display: grid;
+  place-items: center;
+  gap: 0.3rem;
+  padding: var(--espace-m);
+  border: 2px dashed var(--bordure);
+  border-radius: var(--arrondi);
+  background-color: var(--fond);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.depot-photo__zone:hover,
+.depot-photo__champ:focus-visible + .depot-photo__zone {
+  border-color: var(--vert);
+  background-color: var(--beige);
+}
+
+.depot-photo__zone img {
+  width: 32px;
+  height: 32px;
+}
+
+.depot-photo__aide {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* Miniatures des photos choisies */
+.depot-photo__miniatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.miniature {
+  position: relative;
+}
+
+.miniature__image {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--arrondi-petit);
+  object-fit: cover;
+}
+
+/* Petit bouton × pour retirer une photo */
+.miniature__retirer {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.compteur-caracteres {
+  justify-self: end;
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+}

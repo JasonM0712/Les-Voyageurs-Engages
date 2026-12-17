@@ -19,6 +19,7 @@
 @import url("composants/cartes.css");
 @import url("composants/filtres.css");
 @import url("composants/formulaires.css");
+@import url("composants/avis.css");
 
 /* 3. Layout */
 @import url("layout/entete.css");
@@ -33,3 +34,7 @@
 @import url("pages/contact.css");
 @import url("pages/espace-client.css");
 @import url("pages/voyage.css");
+@import url("pages/admin.css");
+@import url("pages/apres-voyage.css");
+@import url("pages/compte.css");
+@import url("pages/reservation.css");

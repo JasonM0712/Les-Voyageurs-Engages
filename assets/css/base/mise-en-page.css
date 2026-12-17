@@ -21,6 +21,10 @@
   background-color: var(--beige);
 }
 
+.section--bleu {
+  background-color: var(--bleu);
+}
+
 .section--blanc {
   background-color: var(--blanc);
 }
@@ -56,6 +60,12 @@
   .grille--4 {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+/* Quand on arrive sur une ancre (#avis…), le titre n'est pas caché
+   sous l'en-tête qui reste collé en haut */
+[id] {
+  scroll-margin-top: 90px;
 }
 
 /* ---- Utilitaires ---- */

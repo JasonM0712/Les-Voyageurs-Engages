@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion admin | Les Voyageurs Engagés</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Sans defer : vérifie la connexion avant d'afficher la page -->
+  <script src="../assets/js/compte.js"></script>
+</head>
+<body class="page-admin-connexion">
+  <main class="admin-connexion" id="contenu">
+    <div class="admin-connexion__carte">
+      <img src="../assets/img/logo-vert.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+      <p class="admin__badge admin-connexion__badge">Espace admin</p>
+      <h1 class="admin-connexion__titre">Connexion équipe</h1>
+
+      <form class="formulaire" data-connexion-admin novalidate>
+        <p class="compte__alerte" data-message-compte role="alert" hidden></p>
+
+        <div class="formulaire__champ">
+          <label class="formulaire__label" for="admin-email">E-mail professionnel</label>
+          <input class="formulaire__saisie" type="email" id="admin-email" autocomplete="username" required>
+        </div>
+
+        <div class="formulaire__champ">
+          <label class="formulaire__label" for="admin-mdp">Mot de passe</label>
+          <div class="compte__mdp">
+            <input class="formulaire__saisie" type="password" id="admin-mdp" autocomplete="current-password" required>
+            <button class="compte__voir" type="button" data-voir-mdp="admin-mdp" aria-pressed="false">Afficher</button>
+          </div>
+        </div>
+
+        <button class="bouton bouton--vert compte__bouton" type="submit">Accéder au tableau de bord</button>
+      </form>
+
+      <p class="compte__demo">Démo : admin@voyageurs-engages.fr · Admin2026</p>
+      <a class="admin-connexion__retour" href="../index.html">← Retour au site</a>
+    </div>
+  </main>
+</body>
+</html>

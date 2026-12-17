@@ -1,0 +1,254 @@
+/* =========================================================
+   PAGES COMPTE : connexion, inscription, connexion admin.
+   ========================================================= */
+
+.compte {
+  padding-block: var(--espace-l) var(--espace-xl);
+  background-color: var(--beige);
+}
+
+.compte__grille {
+  display: grid;
+  gap: var(--espace-m);
+  align-items: stretch;
+}
+
+/* ---- Visuel (photo + texte) ---- */
+.compte__visuel {
+  display: none;               /* caché sur mobile */
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  min-height: 520px;
+  color: var(--blanc);
+}
+
+.compte__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dégradé vert pour que le texte reste lisible sur la photo */
+.compte__visuel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(33, 68, 23, 0.92) 0%, rgba(33, 68, 23, 0.35) 55%, rgba(33, 68, 23, 0.05) 100%);
+}
+
+.compte__visuel-texte {
+  position: absolute;
+  z-index: 1;
+  left: var(--espace-l);
+  right: var(--espace-l);
+  bottom: var(--espace-l);
+}
+
+.compte__surtitre {
+  font-family: var(--police-titre);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: var(--espace-s);
+}
+
+.compte__accroche {
+  font-size: var(--texte-grand);
+  max-width: 32ch;
+}
+
+.compte__avantages {
+  display: grid;
+  gap: var(--espace-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.compte__avantages li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.compte__avantages li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--jaune);
+  font-weight: 700;
+}
+
+/* ---- Carte du formulaire ---- */
+.compte__carte {
+  padding: var(--espace-l) var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.compte__titre {
+  font-family: var(--police-titre);
+  font-size: var(--titre-section);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--vert-fonce);
+  margin-bottom: var(--espace-xs);
+}
+
+.compte__intro {
+  color: var(--texte-doux);
+  margin-bottom: var(--espace-m);
+}
+
+.compte__bouton {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--espace-xs);
+}
+
+/* Champ mot de passe + bouton « Afficher » */
+.compte__mdp {
+  position: relative;
+}
+
+.compte__mdp .formulaire__saisie {
+  padding-right: 6rem;
+}
+
+.compte__voir {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--fond);
+  color: var(--vert-fonce);
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.compte__voir:hover {
+  background-color: var(--beige);
+}
+
+.compte__aide {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* Message d'erreur global (mauvais identifiants) */
+.compte__alerte {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--erreur);
+  border-radius: var(--arrondi-petit);
+  background-color: #FBEAE9;
+  color: var(--erreur);
+  font-weight: 500;
+}
+
+.compte__bascule {
+  margin-top: var(--espace-m);
+  text-align: center;
+}
+
+.compte__bascule a,
+.compte__admin a {
+  color: var(--vert-fonce);
+  font-weight: 700;
+}
+
+.compte__demo {
+  margin-top: var(--espace-s);
+  padding: 0.6rem 1rem;
+  border-radius: var(--arrondi-petit);
+  background-color: var(--fond);
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+.compte__admin {
+  margin-top: var(--espace-s);
+  font-size: var(--texte-petit);
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .compte__grille {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-l);
+  }
+
+  .compte__visuel {
+    display: block;
+  }
+
+  .compte__carte {
+    padding: var(--espace-xl) var(--espace-l);
+  }
+}
+
+/* ---- Connexion admin : page plein écran vert foncé ---- */
+.page-admin-connexion {
+  background-color: var(--vert-fonce);
+}
+
+.admin-connexion {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--espace-m);
+}
+
+.admin-connexion__carte {
+  width: min(100%, 440px);
+  padding: var(--espace-l) var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.admin-connexion__badge {
+  display: inline-block;
+  margin-top: var(--espace-s);
+}
+
+.admin-connexion__titre {
+  font-family: var(--police-titre);
+  font-size: 1.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--vert-fonce);
+  margin: var(--espace-xs) 0 var(--espace-m);
+}
+
+.admin-connexion__retour {
+  display: block;
+  margin-top: var(--espace-m);
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* Lien « Se déconnecter » dans le menu admin */
+.admin__deconnexion {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--jaune);
+}
+
+/* Info quand on arrive depuis « Réserver » */
+.compte__info {
+  margin-bottom: var(--espace-s);
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--jaune);
+  border-radius: var(--arrondi-petit);
+  background-color: #F7F8DC;
+  color: var(--vert-fonce);
+  font-weight: 500;
+}

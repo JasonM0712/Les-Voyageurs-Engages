@@ -1,0 +1,671 @@
+/* =========================================================
+   PAGE ADMIN (pages/admin.html) : tableau de bord du quiz
+   - .admin            → menu vert à gauche + contenu à droite
+   - .admin__menu      → le menu latéral
+   - .admin-entete     → titre + choix de la période + export
+   - .periode          → les boutons 7 j / 30 j / 12 mois
+   - .kpis / .kpi      → les 4 chiffres clés
+   - .panneau          → un bloc blanc (graphique, tableau…)
+   - .barre            → une barre horizontale (créée par admin.js)
+   - .colonnes         → le graphique en colonnes (créé par admin.js)
+   - .action           → l'encadré vert « Action suggérée »
+   - .question-carte   → les réponses d'une question du quiz
+   - .tableau          → le tableau des segments
+   ========================================================= */
+
+.page-admin {
+  background-color: #F4F2EC;
+}
+
+.admin {
+  display: grid;
+  min-height: 100vh;
+}
+
+@media (min-width: 900px) {
+  .admin {
+    grid-template-columns: 250px 1fr;
+  }
+}
+
+/* ---- Menu latéral ---- */
+.admin__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  padding: var(--espace-m) var(--espace-s);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.admin__logo img {
+  width: 180px;
+  height: auto;
+}
+
+.admin__badge {
+  width: fit-content;
+  margin-top: var(--espace-xs);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.admin__lien {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--arrondi-petit);
+  color: #DDE8DC;
+  text-decoration: none;
+}
+
+.admin__lien:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin__lien--actif,
+.admin__lien--actif:hover {
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-weight: 700;
+}
+
+.admin__retour {
+  margin-top: auto;
+  font-size: var(--texte-petit);
+  color: #DDE8DC;
+}
+
+@media (min-width: 900px) {
+  .admin__liens {
+    flex-direction: column;
+  }
+
+  /* Sur grand écran, le menu reste fixe quand on fait défiler la page */
+  .admin__menu {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;      /* si le menu est plus haut que l'écran, il défile seul */
+  }
+}
+
+/* ---- Contenu ---- */
+.admin__contenu {
+  display: grid;
+  gap: var(--espace-m);
+  align-content: start;
+  min-width: 0;
+  padding: var(--espace-m) 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .admin__contenu {
+    padding: var(--espace-l);
+  }
+}
+
+/* ---- Titre + filtres ---- */
+.admin-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-s);
+}
+
+.admin-entete__fil {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.admin-entete__titre {
+  font-size: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+  color: var(--vert-fonce);
+}
+
+.admin-entete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.periode {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-rond);
+  background-color: var(--blanc);
+}
+
+.periode__bouton {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--arrondi-rond);
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.periode__bouton[aria-pressed="true"] {
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+  font-weight: 700;
+}
+
+/* ---- Chiffres clés ---- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-s);
+}
+
+@media (min-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  display: grid;
+  gap: 0.3rem;
+  padding: var(--espace-s) 1.25rem;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+}
+
+.kpi__label,
+.kpi__detail {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.kpi__valeur {
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--vert-fonce);
+}
+
+.kpi__detail--hausse {
+  font-weight: 700;
+  color: #2E7D4F;
+}
+
+/* ---- Blocs blancs ---- */
+.admin-ligne {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+@media (min-width: 1100px) {
+  .admin-ligne {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panneau {
+  display: grid;
+  gap: var(--espace-s);
+  align-content: start;
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+}
+
+.panneau__titre {
+  font-family: var(--police-texte);
+  font-size: var(--texte-grand);
+  font-weight: 700;
+  text-transform: none;
+  color: var(--vert-fonce);
+}
+
+.panneau__sous-titre {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* ---- Barres horizontales ---- */
+.barres {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.barre {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.barre__haut {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+  font-size: var(--texte-petit);
+}
+
+.barre__haut strong {
+  white-space: nowrap;
+}
+
+.barre__piste {
+  height: 10px;
+  border-radius: var(--arrondi-rond);
+  background-color: #F4F2EC;
+  overflow: hidden;
+}
+
+.barre--epaisse .barre__piste {
+  height: 14px;
+}
+
+.barre__remplie {
+  height: 100%;
+  border-radius: var(--arrondi-rond);
+  transition: width 0.4s ease;
+}
+
+/* ---- Graphique en colonnes ---- */
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espace-s);
+  height: 230px;
+}
+
+.colonne {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.colonne__valeur {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+}
+
+.colonne__barre {
+  align-self: end;
+  min-height: 4px;
+  border-radius: 8px 8px 0 0;
+  transition: height 0.4s ease;
+}
+
+.colonne__label {
+  min-height: 2.6em;
+  padding-top: 0.4rem;
+  border-top: 2px solid var(--bordure);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--texte-doux);
+}
+
+/* ---- Action suggérée ---- */
+.action {
+  display: grid;
+  gap: var(--espace-s);
+  align-content: start;
+  justify-items: start;
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.action__titre {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.action__texte {
+  color: #DDE8DC;
+}
+
+/* ---- Réponses question par question ---- */
+.questions-grille {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+@media (min-width: 1100px) {
+  .questions-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Camembert (couleurs des parts données par admin.js) ---- */
+.camembert-bloc {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: center;
+  justify-items: center;
+}
+
+@media (min-width: 640px) {
+  .camembert-bloc {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+  }
+}
+
+.camembert {
+  width: 220px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--bordure);   /* avant que le JS dessine les parts */
+}
+
+.camembert__legende {
+  display: grid;
+  gap: var(--espace-s);
+  width: 100%;
+  max-width: 420px;
+}
+
+.camembert__ligne {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--espace-xs);
+  align-items: center;
+  font-size: var(--texte-petit);
+}
+
+.camembert__ligne strong {
+  white-space: nowrap;
+}
+
+.camembert__pastille {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.question-carte {
+  display: grid;
+  gap: var(--espace-s);
+  align-content: start;
+  padding: var(--espace-s);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-petit);
+}
+
+.question-carte__numero {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.question-carte__titre {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---- Tableau des segments ---- */
+.tableau-conteneur {
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--texte-petit);
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+}
+
+.tableau thead th {
+  background-color: var(--fond);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.tableau tfoot th,
+.tableau tfoot td {
+  border-top: 2px solid var(--bordure);
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.tableau__nombre {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pastille du profil dominant */
+.pastille {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--arrondi-rond);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vert-fonce);
+  white-space: nowrap;
+}
+
+.pastille--nature { background-color: #DDE8DC; }
+.pastille--racines { background-color: var(--beige); }
+.pastille--savoirfaire { background-color: #FCDCCB; }
+
+/* =========================================================
+   PAGES VUE D'ENSEMBLE, AVIS, NEWSLETTER, CLIENTS
+   - .objectif    → la barre « réachat 25 % → 35 % »
+   - .raccourcis  → les 4 cartes qui mènent aux autres pages
+   - .activites   → listes d'activités, messages, favoris
+   - .vide        → message quand une liste est vide
+   ========================================================= */
+
+/* ---- Objectif de réachat ---- */
+.objectif {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.objectif__label {
+  font-size: var(--texte-petit);
+  color: #DDE8DC;
+}
+
+.objectif__titre {
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+}
+
+.objectif__piste {
+  position: relative;
+  height: 18px;
+  margin-top: 1.4rem;               /* place pour le mot « Objectif » */
+  border-radius: var(--arrondi-rond);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.objectif__remplie {
+  height: 100%;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+}
+
+/* Trait vertical + mot « Objectif » au niveau de 35 % */
+.objectif__repere {
+  position: absolute;
+  bottom: -4px;
+  height: 26px;
+  border-left: 3px dashed var(--blanc);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 0;
+  padding-left: 6px;
+  white-space: nowrap;
+  transform: translateY(-14px);
+}
+
+.objectif__aide {
+  font-size: var(--texte-petit);
+  color: #DDE8DC;
+}
+
+/* ---- Raccourcis ---- */
+.raccourcis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-s);
+}
+
+@media (min-width: 1100px) {
+  .raccourcis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.raccourci {
+  display: grid;
+  gap: 0.3rem;
+  height: 100%;
+  padding: var(--espace-s) 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  text-decoration: none;
+  transition: border-color var(--transition);
+}
+
+.raccourci:hover {
+  border-color: var(--jaune);
+}
+
+.raccourci__label {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+.raccourci__valeur {
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--vert-fonce);
+}
+
+.raccourci__lien {
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--vert);
+}
+
+/* ---- Listes d'activités ---- */
+.activites {
+  display: grid;
+}
+
+.activite {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: var(--espace-s);
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--texte-petit);
+}
+
+.activite:last-child {
+  border-bottom: none;
+}
+
+.activite__type {
+  width: fit-content;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--beige);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.activite__date {
+  color: var(--texte-doux);
+  white-space: nowrap;
+}
+
+.vide {
+  padding: var(--espace-m);
+  border: 2px dashed var(--bordure);
+  border-radius: var(--arrondi-petit);
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* ---- Compléments du tableau ---- */
+.tableau__etoiles {
+  color: var(--orange);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.tableau__meilleur {
+  color: #2E7D4F;
+  font-weight: 700;
+}
+
+.tableau__faible {
+  color: #B4501C;
+  font-weight: 700;
+}
+
+.bouton-supprimer {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--erreur);
+  border-radius: var(--arrondi-rond);
+  color: var(--erreur);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bouton-supprimer:hover {
+  background-color: var(--erreur);
+  color: var(--blanc);
+}
+
+/* ---- Destinations écrites (sous le camembert) ---- */
+.libres {
+  display: grid;
+  gap: var(--espace-s);
+  padding-top: var(--espace-m);
+  border-top: 1px solid var(--bordure);
+}
+
+.libres__titre {
+  font-size: var(--texte-normal);
+  color: var(--vert-fonce);
+}
+
+@media (min-width: 1100px) {
+  .libres .barres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--espace-l);
+  }
+}

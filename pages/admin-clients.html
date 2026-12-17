@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin : clients | Les Voyageurs Engagés</title>
+  <!-- Page interne : les moteurs de recherche ne doivent pas l'indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Sans defer : renvoie vers la connexion admin si besoin -->
+  <script src="../assets/js/compte.js"></script>
+  <script src="../assets/js/admin-donnees.js" defer></script>
+  <script src="../assets/js/admin-pages.js" defer></script>
+</head>
+<body class="page-admin">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="admin" data-admin-page="clients">
+
+    <!-- ===================== MENU ADMIN (identique sur les 5 pages) ===================== -->
+    <aside class="admin__menu">
+      <div class="admin__logo">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="208" height="40">
+        <p class="admin__badge">Espace admin</p>
+      </div>
+
+      <nav aria-label="Menu admin">
+        <ul class="admin__liens">
+          <li><a class="admin__lien" href="admin-accueil.html">Vue d'ensemble</a></li>
+          <li><a class="admin__lien" href="admin.html">Quiz « Prochaine envie »</a></li>
+          <li><a class="admin__lien" href="admin-avis.html">Avis voyageurs</a></li>
+          <li><a class="admin__lien" href="admin-newsletter.html">Newsletter</a></li>
+          <li><a class="admin__lien admin__lien--actif" href="admin-clients.html" aria-current="page">Clients</a></li>
+        </ul>
+      </nav>
+
+      <a class="admin__retour" href="../index.html">← Retour au site</a>
+      <a class="admin__deconnexion" href="admin-connexion.html" data-deconnexion-admin>Se déconnecter</a>
+    </aside>
+
+    <!-- ===================== CONTENU ===================== -->
+    <main class="admin__contenu" id="contenu">
+
+      <div class="admin-entete">
+        <div>
+          <p class="admin-entete__fil">Tableau de bord · Données de l'agence</p>
+          <h1 class="admin-entete__titre">Clients</h1>
+        </div>
+      </div>
+
+      <ul class="kpis">
+        <li class="kpi">
+          <span class="kpi__label">Clients actifs</span>
+          <span class="kpi__valeur" data-kpi="actifs">…</span>
+          <span class="kpi__detail">ont voyagé depuis 2023</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Panier moyen</span>
+          <span class="kpi__valeur" data-kpi="panier">…</span>
+          <span class="kpi__detail">par dossier (2,3 voyageurs)</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Dossiers vendus à des clients existants</span>
+          <span class="kpi__valeur" data-kpi="existants">…</span>
+          <span class="kpi__detail">en 2025</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__label">Taux de réachat à 3 ans</span>
+          <span class="kpi__valeur" data-kpi="reachat">…</span>
+          <span class="kpi__detail" data-kpi="reachatDetail"></span>
+        </li>
+      </ul>
+
+      <section class="panneau">
+        <div>
+          <h2 class="panneau__titre">Segments de clients</h2>
+          <p class="panneau__sous-titre">Source : annexe B du sujet · en vert le meilleur résultat, en orange le plus faible</p>
+        </div>
+        <div class="tableau-conteneur">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 32%">Segment</th>
+                <th scope="col" class="tableau__nombre" style="width: 17%">Part des clients</th>
+                <th scope="col" class="tableau__nombre" style="width: 17%">Panier moyen</th>
+                <th scope="col" class="tableau__nombre" style="width: 17%">Réachat à 3 ans</th>
+                <th scope="col" class="tableau__nombre" style="width: 17%">NPS</th>
+              </tr>
+            </thead>
+            <tbody data-segments-clients></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin-ligne">
+        <section class="panneau">
+          <div>
+            <h2 class="panneau__titre">Messages de contact</h2>
+            <p class="panneau__sous-titre">Envoyés depuis la page Contact sur ce navigateur</p>
+          </div>
+          <ul class="activites" data-messages></ul>
+          <p class="vide" data-messages-vide hidden>Aucun message pour l'instant.</p>
+        </section>
+
+        <section class="panneau">
+          <div>
+            <h2 class="panneau__titre">Voyages mis en favori</h2>
+            <p class="panneau__sous-titre">Bouton « Ajouter aux favoris » des pages voyage</p>
+          </div>
+          <ul class="activites" data-favoris></ul>
+          <p class="vide" data-favoris-vide hidden>Aucun favori sur ce navigateur.</p>
+        </section>
+      </div>
+
+      <section class="panneau">
+        <div>
+          <h2 class="panneau__titre">Comptes voyageurs (<span data-comptes-total>0</span>)</h2>
+          <p class="panneau__sous-titre">Comptes créés sur la page Inscription · profil, réservations et favoris de chacun</p>
+        </div>
+        <div class="tableau-conteneur">
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th scope="col">Voyageur</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Inscrit le</th>
+                <th scope="col" class="tableau__nombre">Voyages</th>
+                <th scope="col">Favoris</th>
+                <th scope="col">Idées par e-mail</th>
+              </tr>
+            </thead>
+            <tbody data-comptes></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note-hypothese">
+        Données d'exemple (hypothèses) + ce qui a été fait sur ce navigateur (localStorage).
+        Dans la vraie version, tout viendrait d'un serveur et l'espace admin serait protégé par un mot de passe.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

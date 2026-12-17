@@ -209,3 +209,41 @@
 .impact-voyageur .espace__sous-titre {
   color: inherit;
 }
+
+/* ---- Profil lié au compte (rempli par compte.js) ---- */
+.espace__liste {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+/* Le message vide garde son style ; on aère juste le lien */
+.espace__vide {
+  display: grid;
+  gap: var(--espace-xs);
+  justify-items: center;
+}
+
+.espace__mdp {
+  padding-top: var(--espace-s);
+  border-top: 1px solid var(--bordure);
+}
+
+/* Bouton « Retirer » sur une carte favori
+   (au-dessus du lien qui rend toute la carte cliquable) */
+.favori-retirer {
+  position: relative;
+  z-index: 2;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-rond);
+  background-color: var(--blanc);
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  color: var(--vert-fonce);
+  cursor: pointer;
+}
+
+.favori-retirer:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}

@@ -1,0 +1,79 @@
+/* =========================================================
+   PAGE NOS ENGAGEMENTS
+   Chaque engagement est une balise <details> : on clique
+   sur la ligne pour afficher le texte (sans JavaScript).
+   ========================================================= */
+
+.engagements {
+  display: grid;
+  gap: var(--espace-s);
+  max-width: 820px;
+}
+
+.engagement {
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+/* La ligne cliquable */
+.engagement__resume {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  padding: var(--espace-s) var(--espace-m);
+  list-style: none;
+  cursor: pointer;
+}
+
+.engagement__resume::-webkit-details-marker {
+  display: none;
+}
+
+.engagement__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background-color: var(--beige);
+}
+
+.engagement__icone img {
+  width: 28px;
+  height: 28px;
+}
+
+.engagement__titre {
+  font-size: var(--titre-carte);
+}
+
+.engagement__sous-titre {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* Le chevron qui tourne quand on ouvre */
+.engagement__chevron {
+  margin-left: auto;
+  font-size: 1.4rem;
+  color: var(--vert-fonce);
+  transition: transform var(--transition);
+}
+
+.engagement[open] .engagement__chevron {
+  transform: rotate(90deg);
+}
+
+/* Le texte qui s'affiche */
+.engagement__contenu {
+  display: grid;
+  gap: var(--espace-xs);
+  padding: 0 var(--espace-m) var(--espace-m) calc(var(--espace-m) + 3.25rem + var(--espace-s));
+}
+
+.engagement__contenu ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}

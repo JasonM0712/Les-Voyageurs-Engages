@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos voyages | Les Voyageurs Engagés</title>
+  <meta name="description" content="Trouvez le voyage responsable qui vous ressemble : en groupe, sur mesure, trek ou immersion.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+  <script src="../assets/js/filtres.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien entete__lien--actif" href="../pages/voyages.html" aria-current="page">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU ===================== -->
+    <section class="bandeau">
+      <img class="bandeau__image" src="../assets/img/photos/bandeau-voyages.jpg" alt="">
+      <div class="conteneur">
+        <h1 class="bandeau__titre">Nos voyages</h1>
+        <p class="bandeau__texte">Trouvez le voyage qui vous ressemble : en groupe, sur mesure ou en immersion.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur">
+        <div class="filtres" data-filtres="liste-voyages" role="group" aria-label="Filtrer les voyages">
+          <button class="filtre" type="button" data-filtre="tous" aria-pressed="true">Tous les voyages</button>
+          <button class="filtre" type="button" data-filtre="groupe" aria-pressed="false">En groupe</button>
+          <button class="filtre" type="button" data-filtre="sur-mesure" aria-pressed="false">Sur mesure</button>
+          <button class="filtre" type="button" data-filtre="trek" aria-pressed="false">Trek &amp; Randonnée</button>
+          <button class="filtre" type="button" data-filtre="immersion" aria-pressed="false">Immersion &amp; Rencontres</button>
+        </div>
+
+        <ul class="grille grille--4" id="liste-voyages" data-liste-filtrable>
+          <li data-categories="groupe trek">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/perou.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Trek au Pérou</a>
+                </h3>
+                <p class="carte__infos">15 jours · Groupe</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>2 490 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="groupe trek">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/nepal.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Trek au Népal</a>
+                </h3>
+                <p class="carte__infos">15 jours · Groupe</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>2 490 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="sur-mesure immersion">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/maroc.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Immersion au Maroc</a>
+                </h3>
+                <p class="carte__infos">8 jours · Rencontres</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>1 190 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="groupe">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/tanzanie.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Safari en Tanzanie</a>
+                </h3>
+                <p class="carte__infos">12 jours · Nature</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>3 390 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="sur-mesure">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/vietnam.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Le Vietnam au fil de l'eau</a>
+                </h3>
+                <p class="carte__infos">14 jours · Sur mesure</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>2 890 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="trek groupe">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/slovenie.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Randonnée des lacs slovènes</a>
+                </h3>
+                <p class="carte__infos">8 jours · Trek, en train</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>1 290 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="immersion sur-mesure">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/costa-rica.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Costa Rica chez l'habitant</a>
+                </h3>
+                <p class="carte__infos">12 jours · Rencontres</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>2 690 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-categories="immersion groupe">
+            <article class="carte">
+              <img class="carte__image" src="../assets/img/photos/laos.jpg" alt="" loading="lazy">
+              <div class="carte__contenu">
+                <h3 class="carte__titre">
+                  <a class="carte__lien" href="../pages/voyage-trek-perou.html">Villages du Laos</a>
+                </h3>
+                <p class="carte__infos">10 jours · Rencontres</p>
+                <div class="carte__bas">
+                  <p><span class="carte__infos">à partir de</span> <strong>1 990 €</strong></p>
+                  <span class="bouton-rond" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+        <p class="aucun-resultat" data-aucun-resultat="liste-voyages" hidden>Aucun voyage dans cette catégorie pour le moment.</p>
+        <p class="note-hypothese">Prix par personne, hors vols internationaux (hypothèses). Toutes les fiches mènent à la page exemple « Trek au Pérou ».</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

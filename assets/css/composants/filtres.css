@@ -1,0 +1,52 @@
+/* =========================================================
+   FILTRES : boutons arrondis pour trier une liste
+   (pages Nos voyages, Destinations et Blog).
+   Le filtre choisi reçoit aria-pressed="true" (ajouté par filtres.js),
+   c'est ce qui le colore en vert.
+   ========================================================= */
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+  margin-bottom: var(--espace-l);
+}
+
+.filtre {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-rond);
+  background-color: var(--blanc);
+  font-size: var(--texte-petit);
+  font-weight: 500;
+  transition: background-color var(--transition);
+}
+
+.filtre:hover {
+  background-color: var(--beige);
+}
+
+/* Filtre sélectionné */
+.filtre[aria-pressed="true"] {
+  background-color: var(--vert-fonce);
+  border-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+/* Champ de recherche (page Destinations) */
+.recherche {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: var(--espace-m);
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi-rond);
+  background-color: var(--blanc);
+}
+
+/* Message quand aucun résultat ne correspond */
+.aucun-resultat {
+  padding: var(--espace-l) 0;
+  color: var(--texte-doux);
+  text-align: center;
+}

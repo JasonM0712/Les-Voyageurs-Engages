@@ -1,0 +1,143 @@
+/* =========================================================
+   PIED DE PAGE : bloc vert foncé en bas de toutes les pages.
+   Colonnes : marque, Informations, À propos, Suivez-nous, Newsletter.
+   ========================================================= */
+
+.pied-de-page {
+  padding-top: var(--espace-xl);
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.pied-de-page__interieur {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+.pied-de-page__marque img {
+  width: 170px;
+  margin-bottom: var(--espace-s);
+}
+
+.pied-de-page__marque p {
+  max-width: 32ch;
+  font-size: var(--texte-petit);
+  opacity: 0.85;
+}
+
+/* Titre d'une colonne (en Roboto, pas en Bowlby) */
+.pied-de-page__titre {
+  margin-bottom: var(--espace-s);
+  font-family: var(--police-texte);
+  font-size: var(--texte-normal);
+  font-weight: 700;
+  text-transform: none;
+}
+
+.pied-de-page__liste {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--texte-petit);
+}
+
+.pied-de-page__liste a {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.pied-de-page__liste a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Réseaux sociaux : petits ronds */
+.pied-de-page__reseaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.pied-de-page__reseau {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.pied-de-page__reseau:hover {
+  background-color: var(--jaune);
+  border-color: var(--jaune);
+  color: var(--vert-fonce);
+}
+
+/* Newsletter : champ + bouton rond */
+.pied-de-page__newsletter-texte {
+  margin-bottom: var(--espace-xs);
+  font-size: var(--texte-petit);
+  opacity: 0.85;
+}
+
+.newsletter__champ {
+  display: flex;
+  gap: var(--espace-xs);
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--blanc);
+}
+
+.newsletter__saisie {
+  flex-grow: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--texte);
+}
+
+.newsletter__saisie:focus {
+  outline: none;
+}
+
+.newsletter__champ:focus-within {
+  outline: 3px solid var(--jaune);
+}
+
+.newsletter__mention {
+  margin-top: var(--espace-xs);
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.pied-de-page .formulaire__erreur {
+  color: #FFB4A8;
+}
+
+/* Ligne tout en bas */
+.pied-de-page__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+  margin-top: var(--espace-l);
+  padding-block: var(--espace-m);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+@media (min-width: 640px) {
+  .pied-de-page__interieur {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pied-de-page__interieur {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1.6fr;
+  }
+}

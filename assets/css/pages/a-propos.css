@@ -1,0 +1,100 @@
+/* =========================================================
+   PAGE À PROPOS
+   - .histoire → photo + texte « Notre histoire »
+   - .chiffres → les 4 chiffres clés
+   - .equipe   → les membres de l'équipe
+   ========================================================= */
+
+.histoire {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: center;
+}
+
+.histoire__image {
+  width: 100%;
+  border-radius: var(--arrondi);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.histoire__texte {
+  display: grid;
+  gap: var(--espace-s);
+  justify-items: start;
+}
+
+@media (min-width: 900px) {
+  .histoire {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Chiffres clés ---- */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-m);
+}
+
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: var(--espace-m) var(--espace-s);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  text-align: center;
+}
+
+.chiffre img {
+  width: 36px;
+  height: 36px;
+}
+
+.chiffre__nombre {
+  font-family: var(--police-titre);
+  font-size: 1.75rem;
+  color: var(--vert-fonce);
+}
+
+.chiffre__label {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+@media (min-width: 1024px) {
+  .chiffres {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Équipe ---- */
+.membre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+/* Rond avec les initiales (à remplacer par une photo) */
+.membre__initiales {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--jaune);
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.membre__role {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}

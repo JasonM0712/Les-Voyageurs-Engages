@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trek au Pérou | Les Voyageurs Engagés</title>
+  <meta name="description" content="Trek au Pérou : 15 jours en petit groupe au cœur des Andes, avec nos partenaires locaux.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices de la charte : Bowlby One (titres) + Roboto (textes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Un seul fichier CSS : main.css importe tous les autres -->
+  <link rel="stylesheet" href="../assets/css/main.css">
+
+  <!-- Scripts (defer = lancés une fois la page chargée) -->
+  <script src="../assets/js/menu.js" defer></script>
+  <script src="../assets/js/formulaire.js" defer></script>
+  <script src="../assets/js/favoris.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) ===================== -->
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="entete__logo" href="../index.html">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés, retour à l'accueil" width="230" height="64">
+      </a>
+
+      <nav id="menu-principal" class="entete__menu" aria-label="Navigation principale">
+        <ul class="entete__liste">
+          <li><a class="entete__lien" href="../pages/destinations.html">Destinations</a></li>
+          <li><a class="entete__lien entete__lien--actif" href="../pages/voyages.html" aria-current="page">Nos voyages</a></li>
+          <li><a class="entete__lien" href="../pages/engagements.html">Nos engagements</a></li>
+          <li><a class="entete__lien" href="../pages/a-propos.html">À propos</a></li>
+          <li><a class="entete__lien" href="../pages/blog.html">Blog</a></li>
+          <li><a class="entete__lien" href="../pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="entete__icone" href="../pages/destinations.html#recherche" aria-label="Rechercher une destination">
+          <img src="../assets/img/icones/recherche.svg" alt="">
+        </a>
+        <a class="entete__icone" href="../pages/espace-client.html" aria-label="Mon espace voyageur">
+          <img src="../assets/img/icones/utilisateur.svg" alt="">
+        </a>
+        <a class="bouton bouton--petit entete__reserver" href="../pages/voyages.html">Réserver</a>
+
+        <!-- Bouton du menu mobile (caché sur ordinateur) -->
+        <button class="entete__bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+          <span class="entete__barre"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== BANDEAU DU VOYAGE ===================== -->
+    <section class="bandeau">
+      <img class="bandeau__image" src="../assets/img/photos/bandeau-trek-perou.jpg" alt="">
+      <div class="conteneur fiche-voyage__entete">
+        <div>
+          <h1 class="bandeau__titre">Trek au Pérou</h1>
+          <ul class="fiche-voyage__etiquettes">
+            <li class="etiquette">Trek &amp; Randonnée</li>
+            <li class="etiquette etiquette--blanc">Groupe</li>
+            <li class="etiquette etiquette--blanc">15 jours</li>
+          </ul>
+        </div>
+        <div class="prix">
+          <p class="prix__montant">2 490 €</p>
+          <p class="prix__detail">par personne</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur fiche-voyage">
+
+        <!-- ===================== DESCRIPTION ===================== -->
+        <div class="fiche-voyage__texte">
+          <h2 class="titre-section">Un trek au cœur des Andes</h2>
+          <p>Partez à la découverte du Pérou entre montagnes majestueuses, sites mythiques et rencontres authentiques avec les communautés locales. Un voyage conçu par notre agence partenaire à Cusco.</p>
+
+          <ul class="infos-voyage">
+          <li class="info-voyage">
+            <img src="../assets/img/icones/calendrier.svg" alt="">
+            <span><strong>15 jours</strong>14 nuits</span>
+          </li>
+          <li class="info-voyage">
+            <img src="../assets/img/icones/personnes.svg" alt="">
+            <span><strong>Groupe</strong>8 à 12 personnes</span>
+          </li>
+          <li class="info-voyage">
+            <img src="../assets/img/icones/niveau.svg" alt="">
+            <span><strong>Niveau</strong>Modéré</span>
+          </li>
+          <li class="info-voyage">
+            <img src="../assets/img/icones/pousse.svg" alt="">
+            <span><strong>Impact local</strong>75 % du budget sur place*</span>
+          </li>
+          </ul>
+
+          <h2 class="titre-section">Le programme</h2>
+          <ol class="programme">
+          <li class="programme__etape">
+            <span class="programme__jours">Jours 1-2</span>
+            <div>
+              <h3 class="programme__titre">Arrivée à Cusco</h3>
+              <p class="programme__texte">Accueil par notre agence partenaire, acclimatation à l'altitude et découverte de la ville.</p>
+            </div>
+          </li>
+          <li class="programme__etape">
+            <span class="programme__jours">Jours 3-5</span>
+            <div>
+              <h3 class="programme__titre">Vallée sacrée</h3>
+              <p class="programme__texte">Marchés locaux, ateliers de tissage et nuits chez l'habitant dans une communauté quechua.</p>
+            </div>
+          </li>
+          <li class="programme__etape">
+            <span class="programme__jours">Jours 6-10</span>
+            <div>
+              <h3 class="programme__titre">Trek dans les Andes</h3>
+              <p class="programme__texte">Cinq jours de marche avec des guides locaux, entre lagunes et cols à plus de 4 000 m.</p>
+            </div>
+          </li>
+          <li class="programme__etape">
+            <span class="programme__jours">Jours 11-12</span>
+            <div>
+              <h3 class="programme__titre">Machu Picchu</h3>
+              <p class="programme__texte">Visite du site au lever du jour, en petit groupe.</p>
+            </div>
+          </li>
+          <li class="programme__etape">
+            <span class="programme__jours">Jours 13-15</span>
+            <div>
+              <h3 class="programme__titre">Lac Titicaca et retour</h3>
+              <p class="programme__texte">Rencontre avec les familles des îles flottantes, puis retour vers Lima.</p>
+            </div>
+          </li>
+          </ol>
+
+          <h2 class="titre-section">Un voyage responsable</h2>
+          <p>Le vol aller-retour Paris – Lima représente environ 2,4 t de CO₂ par personne*. Nous l'affichons en toute transparence. Sur place : bus et train, guides et hébergements locaux, groupes de 12 personnes au maximum.</p>
+          <p class="note-hypothese">* Chiffres d'exemple (hypothèses), à recalculer pour chaque voyage.</p>
+        </div>
+
+        <!-- ===================== ACTIONS ===================== -->
+        <aside class="fiche-voyage__actions">
+          <p><strong>Prochains départs</strong><br>4 mai 2027 · 14 septembre 2027</p>
+          <a class="bouton bouton--vert" href="contact.html">Réserver ce voyage <span aria-hidden="true">→</span></a>
+          <button class="favori" type="button" data-favori="trek-perou" aria-pressed="false">
+            <span class="favori__coeur" aria-hidden="true">♥</span>
+            <span class="favori__texte">Ajouter aux favoris</span>
+          </button>
+          <p class="carte__infos">Une question ? <a href="contact.html">Contactez-nous</a>, réponse sous 48 h.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="pied-de-page">
+    <div class="conteneur pied-de-page__interieur">
+      <div class="pied-de-page__marque">
+        <img src="../assets/img/logo.svg" alt="Les Voyageurs Engagés" width="230" height="64">
+        <p>Agence de voyages responsables 100 % en ligne. Lyon, depuis 2018.</p>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Informations</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/contact.html">FAQ et contact</a></li>
+          <li><a href="../pages/confidentialite.html#mentions-legales">Mentions légales</a></li>
+          <li><a href="../pages/confidentialite.html">RGPD et confidentialité</a></li>
+          <li><a href="../pages/confidentialite.html#conditions-de-vente">Conditions de vente</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">À propos</h2>
+        <ul class="pied-de-page__liste">
+          <li><a href="../pages/a-propos.html#histoire">Notre histoire</a></li>
+          <li><a href="../pages/a-propos.html#equipe">Notre équipe</a></li>
+          <li><a href="../pages/a-propos.html#partenaires">Nos partenaires</a></li>
+          <li><a href="../pages/espace-client.html">Mon espace voyageur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Suivez-nous</h2>
+        <ul class="pied-de-page__reseaux">
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Instagram">IG</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="Facebook">FB</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="YouTube">YT</a></li>
+          <li><a class="pied-de-page__reseau" href="#" aria-label="LinkedIn">IN</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="pied-de-page__titre">Newsletter</h2>
+        <p class="pied-de-page__newsletter-texte">Recevez nos inspirations voyage, choisies selon vos envies.</p>
+        <form class="newsletter" data-formulaire data-succes="newsletter-merci" novalidate>
+          <label class="visuellement-cache" for="newsletter-email">Votre adresse e-mail</label>
+          <div class="newsletter__champ">
+            <input class="newsletter__saisie" type="email" id="newsletter-email" name="email" placeholder="Votre e-mail" autocomplete="email" required aria-describedby="erreur-newsletter-email">
+            <button class="bouton-rond" type="submit" aria-label="S'inscrire à la newsletter">→</button>
+          </div>
+          <p class="formulaire__erreur" id="erreur-newsletter-email"></p>
+          <p class="newsletter__mention">Désinscription en un clic. Voir notre <a href="../pages/confidentialite.html">politique de confidentialité</a>.</p>
+        </form>
+        <p class="formulaire__succes" id="newsletter-merci" tabindex="-1" hidden>Merci ! Votre inscription est prise en compte.</p>
+      </div>
+    </div>
+
+    <div class="conteneur pied-de-page__bas">
+      <p>© 2026 Les Voyageurs Engagés</p>
+      <p>Projet étudiant : entreprise fictive.</p>
+    </div>
+  </footer>
+</body>
+</html>

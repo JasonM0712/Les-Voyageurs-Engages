@@ -1,0 +1,155 @@
+/* =========================================================
+   EN-TÊTE : barre verte en haut de toutes les pages.
+   Mobile : logo + icônes + bouton « burger » qui ouvre le menu.
+   Ordinateur (1024px et +) : le menu s'affiche en ligne.
+   ========================================================= */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+.entete__interieur {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  min-height: 72px;
+}
+
+.entete__logo img {
+  width: 150px;
+  height: auto;
+}
+
+/* ---- Menu (caché sur mobile tant qu'il n'est pas ouvert) ---- */
+.entete__menu {
+  display: none;
+}
+
+.entete__menu--ouvert {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: -1.25rem;
+  right: -1.25rem;
+  padding: var(--espace-s) 1.25rem var(--espace-m);
+  background-color: var(--vert-fonce);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.entete__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.entete__lien {
+  display: block;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.entete__lien:hover,
+.entete__lien--actif {
+  color: var(--jaune);
+}
+
+/* ---- Icônes et bouton « Réserver » à droite ---- */
+.entete__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.entete__icone {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  transition: background-color var(--transition);
+}
+
+.entete__icone:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.entete__icone img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);   /* rend l'icône blanche */
+}
+
+.entete__reserver {
+  display: none;                     /* caché sur très petit écran */
+}
+
+/* ---- Bouton burger (3 barres) ---- */
+.entete__bouton-menu {
+  display: grid;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-content: center;
+}
+
+.entete__barre {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--blanc);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Le burger devient une croix quand le menu est ouvert */
+.entete__bouton-menu[aria-expanded="true"] .entete__barre:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.entete__bouton-menu[aria-expanded="true"] .entete__barre:nth-child(2) {
+  opacity: 0;
+}
+.entete__bouton-menu[aria-expanded="true"] .entete__barre:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Tablette ---- */
+@media (min-width: 480px) {
+  .entete__reserver {
+    display: inline-flex;
+  }
+}
+
+/* ---- Ordinateur : menu en ligne, burger caché ---- */
+@media (min-width: 1024px) {
+  .entete__logo img {
+    width: 170px;
+  }
+
+  .entete__menu,
+  .entete__menu--ouvert {
+    display: block;
+    position: static;
+    padding: 0;
+    border: none;
+    margin-left: auto;
+  }
+
+  .entete__liste {
+    flex-direction: row;
+    gap: var(--espace-m);
+  }
+
+  .entete__lien {
+    font-size: var(--texte-petit);
+  }
+
+  .entete__bouton-menu {
+    display: none;
+  }
+}

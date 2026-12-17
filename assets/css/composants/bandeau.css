@@ -1,0 +1,71 @@
+/* =========================================================
+   BANDEAU : grande photo en haut de chaque page
+   (ex. « NOS DESTINATIONS », « LE BLOG DU VOYAGEUR ENGAGÉ »).
+   La photo est une balise <img class="bandeau__image">
+   placée derrière le texte, avec un voile sombre par-dessus.
+   .bandeau--accueil → version plus haute pour la page d'accueil
+   ========================================================= */
+
+.bandeau {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 300px;
+  padding-block: var(--espace-xl) var(--espace-l);
+  color: var(--blanc);
+  overflow: hidden;
+  isolation: isolate;          /* garde le voile et l'image derrière le texte */
+}
+
+/* La photo de fond */
+.bandeau__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Le voile sombre pour que le texte reste lisible */
+.bandeau::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20, 40, 14, 0.85) 0%, rgba(20, 40, 14, 0.35) 70%, rgba(20, 40, 14, 0.15) 100%);
+}
+
+.bandeau__titre {
+  max-width: 14ch;
+  font-size: var(--titre-bandeau);
+}
+
+.bandeau__texte {
+  max-width: 46ch;
+  margin-top: var(--espace-s);
+  font-size: var(--texte-grand);
+}
+
+.bandeau__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+}
+
+/* Version accueil : plus haute */
+.bandeau--accueil {
+  align-items: center;
+  min-height: 560px;
+  padding-bottom: 7rem;        /* laisse la place aux atouts qui chevauchent */
+}
+
+@media (min-width: 1024px) {
+  .bandeau {
+    min-height: 380px;
+  }
+  .bandeau--accueil {
+    min-height: 640px;
+  }
+}

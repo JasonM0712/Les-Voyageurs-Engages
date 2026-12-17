@@ -1,0 +1,101 @@
+/* =========================================================
+   CARTES : blocs blancs avec photo (destinations, voyages,
+   articles du blog…) et petites étiquettes.
+   Toute la carte est cliquable grâce à .carte__lien
+   (son ::after s'étend sur toute la carte).
+   ========================================================= */
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+  transition: transform var(--transition);
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+}
+
+.carte__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.carte__contenu {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--espace-xs);
+  padding: var(--espace-s);
+}
+
+/* Ligne du bas de la carte : titre + rond jaune */
+.carte__bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-top: auto;
+}
+
+.carte__titre {
+  font-size: var(--titre-carte);
+  color: var(--texte);
+}
+
+/* Infos secondaires (durée, prix, date…) */
+.carte__infos {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* Lien qui rend toute la carte cliquable */
+.carte__lien {
+  text-decoration: none;
+}
+
+.carte__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================================
+   ÉTIQUETTES : petits badges (« Conseils », « Récit », « Groupe »…)
+   ========================================================= */
+
+.etiquette {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.etiquette--orange {
+  background-color: var(--orange);
+  color: var(--blanc);
+}
+
+.etiquette--vert {
+  background-color: var(--vert);
+  color: var(--blanc);
+}
+
+.etiquette--blanc {
+  background-color: var(--blanc);
+  color: var(--vert-fonce);
+}
+
+/* Dans une grille, toutes les cartes d'une ligne ont la même hauteur */
+.grille > li > .carte {
+  height: 100%;
+}

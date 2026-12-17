@@ -1,0 +1,55 @@
+/* =========================================================
+   PAGE CONTACT
+   - .contact      → formulaire à gauche, coordonnées à droite
+   - .coordonnees  → téléphone, e-mail, adresse
+   ========================================================= */
+
+.contact {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: start;
+}
+
+.contact__formulaire {
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+}
+
+.coordonnees {
+  display: grid;
+  gap: var(--espace-m);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--beige);
+}
+
+.coordonnee {
+  display: flex;
+  gap: var(--espace-s);
+}
+
+.coordonnee img {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.coordonnee__titre {
+  font-weight: 700;
+}
+
+.coordonnee__detail {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+@media (min-width: 900px) {
+  .contact {
+    grid-template-columns: 2fr 1fr;
+  }
+  .contact__formulaire {
+    padding: var(--espace-l);
+  }
+}

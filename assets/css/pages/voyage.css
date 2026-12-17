@@ -1,0 +1,165 @@
+/* =========================================================
+   PAGE D'UN VOYAGE (ex. Trek au Pérou)
+   - .fiche-voyage__etiquettes → badges sous le titre
+   - .prix         → carte blanche avec le prix
+   - .infos-voyage → les 4 infos (durée, groupe, niveau, impact)
+   - .programme    → le déroulé jour par jour
+   - .favori       → bouton cœur (géré par favoris.js)
+   ========================================================= */
+
+.fiche-voyage__etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+  margin-top: var(--espace-s);
+}
+
+/* Le bandeau du voyage : titre à gauche, prix à droite */
+.fiche-voyage__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espace-m);
+}
+
+.prix {
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--blanc);
+  color: var(--vert-fonce);
+}
+
+.prix__montant {
+  font-family: var(--police-titre);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.prix__detail {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
+
+/* ---- Contenu principal + colonne d'actions ---- */
+.fiche-voyage {
+  display: grid;
+  gap: var(--espace-l);
+  align-items: start;
+}
+
+.fiche-voyage__texte {
+  display: grid;
+  gap: var(--espace-s);
+}
+
+.fiche-voyage__actions {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-m);
+  border-radius: var(--arrondi);
+  background-color: var(--beige);
+}
+
+@media (min-width: 900px) {
+  .fiche-voyage {
+    grid-template-columns: 2fr 1fr;
+  }
+  .fiche-voyage__actions {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+/* ---- Bouton favori ---- */
+.favori {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-xs);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--orange);
+  border-radius: var(--arrondi-rond);
+  color: var(--orange);
+  font-weight: 700;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.favori__coeur {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Voyage ajouté aux favoris */
+.favori[aria-pressed="true"] {
+  background-color: var(--orange);
+  color: var(--blanc);
+}
+
+/* ---- Infos du voyage ---- */
+.infos-voyage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-s);
+}
+
+.info-voyage {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-s);
+  border-radius: var(--arrondi-petit);
+  background-color: var(--blanc);
+  box-shadow: var(--ombre);
+  font-size: var(--texte-petit);
+}
+
+.info-voyage img {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.info-voyage strong {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .infos-voyage {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Programme jour par jour ---- */
+.programme {
+  display: grid;
+  gap: var(--espace-s);
+  counter-reset: etape;
+}
+
+.programme__etape {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--espace-s);
+  align-items: start;
+}
+
+.programme__jours {
+  min-width: 5.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--arrondi-rond);
+  background-color: var(--jaune);
+  color: var(--vert-fonce);
+  font-size: var(--texte-petit);
+  font-weight: 700;
+  text-align: center;
+}
+
+.programme__titre {
+  font-size: var(--texte-normal);
+}
+
+.programme__texte {
+  font-size: var(--texte-petit);
+  color: var(--texte-doux);
+}
